@@ -1,0 +1,338 @@
+[
+ {
+  "id": "ancient",
+  "map": "de_ancient",
+  "rounds": 18,
+  "score": {
+   "team2": 13,
+   "team1": 6
+  },
+  "mvp": "Player 6",
+  "top_swing": {
+   "round": 11,
+   "label": "Player 6 kills Player 8",
+   "delta": 0.53
+  },
+  "scorecard": {
+   "calls": 290,
+   "hits": 173,
+   "by_kind": {
+    "nade": {
+     "calls": 147,
+     "hits": 71
+    },
+    "site": {
+     "calls": 10,
+     "hits": 8
+    },
+    "death": {
+     "calls": 81,
+     "hits": 52
+    },
+    "win": {
+     "calls": 16,
+     "hits": 14
+    },
+    "duel": {
+     "calls": 36,
+     "hits": 28
+    }
+   }
+  },
+  "upsets": 0
+ },
+ {
+  "id": "anubis",
+  "map": "de_anubis",
+  "rounds": 20,
+  "score": {
+   "team2": 7,
+   "team1": 13
+  },
+  "mvp": "Player 6",
+  "top_swing": {
+   "round": 9,
+   "label": "Player 2 kills Player 1",
+   "delta": -0.7
+  },
+  "scorecard": {
+   "calls": 239,
+   "hits": 150,
+   "by_kind": {
+    "death": {
+     "calls": 64,
+     "hits": 36
+    },
+    "win": {
+     "calls": 18,
+     "hits": 12
+    },
+    "duel": {
+     "calls": 31,
+     "hits": 24
+    },
+    "nade": {
+     "calls": 110,
+     "hits": 65
+    },
+    "site": {
+     "calls": 16,
+     "hits": 13
+    }
+   }
+  },
+  "upsets": 1
+ },
+ {
+  "id": "cache",
+  "map": "de_cache",
+  "rounds": 18,
+  "score": {
+   "team2": 5,
+   "team1": 13
+  },
+  "mvp": "Player 6",
+  "top_swing": {
+   "round": 11,
+   "label": "Player 4 kills Player 10",
+   "delta": 0.488
+  },
+  "scorecard": {
+   "calls": 243,
+   "hits": 155,
+   "by_kind": {
+    "win": {
+     "calls": 17,
+     "hits": 9
+    },
+    "nade": {
+     "calls": 112,
+     "hits": 69
+    },
+    "death": {
+     "calls": 59,
+     "hits": 37
+    },
+    "duel": {
+     "calls": 45,
+     "hits": 31
+    },
+    "site": {
+     "calls": 10,
+     "hits": 9
+    }
+   }
+  },
+  "upsets": 2
+ },
+ {
+  "id": "dust2",
+  "map": "de_dust2",
+  "rounds": 20,
+  "score": {
+   "team2": 7,
+   "team1": 13
+  },
+  "mvp": "Player 4",
+  "top_swing": {
+   "round": 1,
+   "label": "Player 7 kills Player 2",
+   "delta": -0.859
+  },
+  "scorecard": {
+   "calls": 263,
+   "hits": 154,
+   "by_kind": {
+    "site": {
+     "calls": 11,
+     "hits": 10
+    },
+    "nade": {
+     "calls": 134,
+     "hits": 69
+    },
+    "death": {
+     "calls": 68,
+     "hits": 36
+    },
+    "win": {
+     "calls": 19,
+     "hits": 14
+    },
+    "duel": {
+     "calls": 31,
+     "hits": 25
+    }
+   }
+  },
+  "upsets": 1
+ },
+ {
+  "id": "inferno",
+  "map": "de_inferno",
+  "rounds": 19,
+  "score": {
+   "team2": 13,
+   "team1": 7
+  },
+  "mvp": "Player 3",
+  "top_swing": {
+   "round": 6,
+   "label": "Player 10 kills Player 3",
+   "delta": 0.448
+  },
+  "scorecard": {
+   "calls": 300,
+   "hits": 174,
+   "by_kind": {
+    "nade": {
+     "calls": 145,
+     "hits": 75
+    },
+    "win": {
+     "calls": 18,
+     "hits": 16
+    },
+    "duel": {
+     "calls": 33,
+     "hits": 25
+    },
+    "death": {
+     "calls": 98,
+     "hits": 53
+    },
+    "site": {
+     "calls": 6,
+     "hits": 5
+    }
+   }
+  },
+  "upsets": 1
+ },
+ {
+  "id": "mirage",
+  "map": "de_mirage",
+  "rounds": 21,
+  "score": {
+   "team2": 13,
+   "team1": 9
+  },
+  "mvp": "Player 5",
+  "top_swing": {
+   "round": 9,
+   "label": "Player 5 kills Player 3",
+   "delta": -0.727
+  },
+  "scorecard": {
+   "calls": 330,
+   "hits": 206,
+   "by_kind": {
+    "nade": {
+     "calls": 168,
+     "hits": 88
+    },
+    "site": {
+     "calls": 13,
+     "hits": 8
+    },
+    "win": {
+     "calls": 19,
+     "hits": 17
+    },
+    "duel": {
+     "calls": 47,
+     "hits": 45
+    },
+    "death": {
+     "calls": 83,
+     "hits": 48
+    }
+   }
+  },
+  "upsets": 1
+ },
+ {
+  "id": "nuke",
+  "map": "de_nuke",
+  "rounds": 20,
+  "score": {
+   "team2": 13,
+   "team1": 7
+  },
+  "mvp": "Player 7",
+  "top_swing": {
+   "round": 7,
+   "label": "Player 7 kills Player 6",
+   "delta": -0.544
+  },
+  "scorecard": {
+   "calls": 281,
+   "hits": 173,
+   "by_kind": {
+    "nade": {
+     "calls": 167,
+     "hits": 93
+    },
+    "death": {
+     "calls": 50,
+     "hits": 28
+    },
+    "win": {
+     "calls": 19,
+     "hits": 18
+    },
+    "duel": {
+     "calls": 33,
+     "hits": 27
+    },
+    "site": {
+     "calls": 12,
+     "hits": 7
+    }
+   }
+  },
+  "upsets": 0
+ },
+ {
+  "id": "overpass",
+  "map": "de_overpass",
+  "rounds": 18,
+  "score": {
+   "team2": 7,
+   "team1": 13
+  },
+  "mvp": "Player 7",
+  "top_swing": {
+   "round": 16,
+   "label": "Player 7 kills Player 2",
+   "delta": -0.64
+  },
+  "scorecard": {
+   "calls": 251,
+   "hits": 141,
+   "by_kind": {
+    "nade": {
+     "calls": 134,
+     "hits": 64
+    },
+    "win": {
+     "calls": 18,
+     "hits": 14
+    },
+    "duel": {
+     "calls": 40,
+     "hits": 29
+    },
+    "death": {
+     "calls": 49,
+     "hits": 25
+    },
+    "site": {
+     "calls": 10,
+     "hits": 9
+    }
+   }
+  },
+  "upsets": 2
+ }
+]

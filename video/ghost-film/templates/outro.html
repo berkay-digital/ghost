@@ -1,0 +1,67 @@
+<template>
+  <style>
+    @font-face { font-family: "Rajdhani"; font-weight: 500; src: url("assets/fonts/Rajdhani-Medium.ttf"); }
+    @font-face { font-family: "Rajdhani"; font-weight: 600; src: url("assets/fonts/Rajdhani-SemiBold.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #03070a; font-family: "Rajdhani", sans-serif; color: #f4f7fa; }
+    #outro-grid { position: absolute; inset: 0; opacity: 0.18;
+      background-image: linear-gradient(rgba(92,242,255,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(92,242,255,0.25) 1px, transparent 1px);
+      background-size: 80px 80px; }
+    #outro-head { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-size: 34px; font-weight: 600; letter-spacing: 0.3em; color: #5cf2ff; }
+    #outro-stats { position: absolute; left: 160px; right: 160px; top: 260px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .outro-stat { padding: 34px 34px 30px; border: 1px solid rgba(92,242,255,0.35); border-radius: 14px; background: rgba(6, 16, 22, 0.8); }
+    .outro-stat .n { font-size: 132px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+    .outro-stat .n small { font-size: 64px; margin-left: 4px; color: #5cf2ff; }
+    .outro-stat .l { margin-top: 14px; font-size: 36px; font-weight: 600; line-height: 1.15; }
+    .outro-stat .s { margin-top: 10px; font-size: 29px; font-weight: 500; opacity: 0.72; line-height: 1.2; }
+    #outro-foot { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-size: 30px; font-weight: 500; opacity: 0.7; }
+    #outro-end { position: absolute; inset: 0; background: #000; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+    #outro-logo { font-size: 200px; font-weight: 600; letter-spacing: 0.32em; padding-left: 0.32em; line-height: 1; text-shadow: 0 0 40px rgba(92, 242, 255, 0.55); }
+    #outro-credit { font-size: 30px; font-weight: 500; opacity: 0.75; text-align: center; line-height: 1.4; }
+    #outro-flash { position: absolute; inset: 0; background: #dffbff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="outro-grid"></div>
+    <div id="outro-head">THE HONEST NUMBERS</div>
+    <div id="outro-stats">
+      <div class="outro-stat" id="outro-s1"><div class="n"><span id="outro-n1">0</span><small>__U1__</small></div>
+        <div class="l">__S1_LABEL__</div><div class="s">__S1_SUB__</div></div>
+      <div class="outro-stat" id="outro-s2"><div class="n"><span id="outro-n2">0</span><small>__U2__</small></div>
+        <div class="l">__S2_LABEL__</div><div class="s">__S2_SUB__</div></div>
+      <div class="outro-stat" id="outro-s3"><div class="n"><span id="outro-n3">0</span><small>__U3__</small></div>
+        <div class="l">__S3_LABEL__</div><div class="s">__S3_SUB__</div></div>
+    </div>
+    <div id="outro-foot">__FOOT__</div>
+    <div id="outro-end">
+      <div id="outro-logo">GHOST</div>
+      <div id="outro-credit">Data: CounterStrike-1K by Anirudhh Ramesh (NeurIPS 2026), CC BY-NC 4.0<br>Counter-Strike 2 footage and assets © Valve. Players are anonymous in the dataset.</div>
+    </div>
+    <div id="outro-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const V = __VALUES__;
+      const tl = gsap.timeline({ paused: true });
+      const counters = [["#outro-n1", V.n1], ["#outro-n2", V.n2], ["#outro-n3", V.n3]];
+      ["#outro-s1", "#outro-s2", "#outro-s3"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 0.3 + i * 0.5);
+      });
+      tl.fromTo("#outro-head", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.1);
+      tl.fromTo("#outro-foot", { opacity: 0 }, { opacity: 0.7, duration: 0.5, immediateRender: false }, 2.2);
+      counters.forEach(([sel, target], i) => {
+        const o = { v: 0 };
+        tl.fromTo(o, { v: 0 }, { v: target, duration: 1.2, ease: "power2.out", immediateRender: false,
+          onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v); } }, 0.4 + i * 0.5);
+        // Land the final value even when the seek skips callbacks.
+        tl.call(() => { document.querySelector(sel).textContent = Math.round(target); }, null, 1.7 + i * 0.5);
+      });
+      // Final hit: flash and end card.
+      tl.fromTo("#outro-flash", { opacity: 0 }, { opacity: 0.9, duration: 0.04, immediateRender: false }, V.hit - 0.02);
+      tl.set("#outro-end", { opacity: 1 }, V.hit);
+      tl.set(["#outro-stats", "#outro-head", "#outro-foot", "#outro-grid"], { opacity: 0 }, V.hit);
+      tl.to("#outro-flash", { opacity: 0, duration: 0.6, ease: "power2.out" }, V.hit + 0.02);
+      tl.fromTo("#outro-logo", { scale: 1.1 }, { scale: 1, duration: 0.8, ease: "power3.out", immediateRender: false }, V.hit);
+      tl.to("#outro-end", { opacity: 0, duration: 1.2, ease: "power1.in" }, V.end - 1.3);
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

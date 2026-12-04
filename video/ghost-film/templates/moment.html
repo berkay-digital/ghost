@@ -1,0 +1,276 @@
+<template>
+  <style>
+    @font-face { font-family: "Rajdhani"; font-weight: 500; src: url("assets/fonts/Rajdhani-Medium.ttf"); }
+    @font-face { font-family: "Rajdhani"; font-weight: 600; src: url("assets/fonts/Rajdhani-SemiBold.ttf"); }
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: #000;
+      --ghost: #5cf2ff; --ink: #f4f7fa; --panel: rgba(6, 12, 18, 0.66);
+      --good: #7dffa8; --bad: #ff6b6b;
+      font-family: "Rajdhani", sans-serif; color: var(--ink);
+    }
+    .__ID__-media { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #__ID__-hud { position: absolute; inset: 0; }
+    #__ID__-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    .__ID__-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
+
+    .__ID__-tag { position: absolute; left: 56px; top: 48px; display: flex; flex-direction: column; gap: 6px; }
+    .__ID__-tag .live { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 34px; letter-spacing: 0.12em; }
+    .__ID__-tag .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--ghost); box-shadow: 0 0 14px var(--ghost); }
+    .__ID__-tag .sub { font-size: 28px; font-weight: 500; opacity: 0.8; letter-spacing: 0.06em; }
+
+    .__ID__-panel { position: absolute; bottom: 56px; width: 470px; padding: 18px 24px 20px; background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; }
+    .__ID__-panel .row { display: flex; justify-content: space-between; align-items: baseline; }
+    .__ID__-panel .lbl { font-size: 28px; font-weight: 600; letter-spacing: 0.1em; opacity: 0.85; }
+    .__ID__-panel .big { font-size: 64px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+    .__ID__-panel .state { margin-top: 10px; font-size: 30px; font-weight: 600; letter-spacing: 0.08em; }
+    .__ID__-panel .bar { margin-top: 12px; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .__ID__-panel .bar div { height: 100%; width: 100%; background: var(--ghost); transform-origin: 0 50%; transform: scaleX(0); }
+    #__ID__-flickp { left: 56px; }
+    #__ID__-firep { right: 56px; }
+    #__ID__-arrow { display: inline-block; font-size: 56px; line-height: 1; margin-right: 10px; }
+
+    .__ID__-call { position: absolute; left: 50%; transform: translate(-50%, 0); padding: 12px 28px; border-radius: 10px;
+      font-size: 44px; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; opacity: 0; background: rgba(4, 20, 12, 0.72);
+      border: 2px solid var(--good); color: var(--good); }
+    #__ID__-call { top: 70%; }
+    #__ID__-fcall { top: 60%; }
+    .__ID__-freeze { position: absolute; inset: 0; opacity: 0; }
+    .__ID__-freeze .tint { position: absolute; inset: 0; background: rgba(4, 18, 24, 0.38); }
+    .__ID__-freeze .bars { position: absolute; left: 0; right: 0; height: 70px; background: #000; }
+    .__ID__-freeze .card { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); text-align: center; }
+    .__ID__-freeze .k { font-size: 30px; font-weight: 600; letter-spacing: 0.3em; color: #5cf2ff; }
+    .__ID__-freeze .v { margin-top: 6px; font-size: 72px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+    .__ID__-kill { position: absolute; right: 56px; top: 48px; padding: 10px 22px; border-radius: 8px; background: rgba(40, 6, 6, 0.7);
+      border: 2px solid #ff4d4d; font-size: 34px; font-weight: 600; letter-spacing: 0.1em; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="__ID__" data-width="1920" data-height="1080">
+    __MEDIA__
+    <div class="__ID__-vignette"></div>
+    <div class="__ID__-freeze" id="__ID__-freeze">
+      <div class="tint"></div>
+      <div class="bars" style="top: 0"></div><div class="bars" style="bottom: 0"></div>
+      <div class="card"><div class="k">GHOST CALLS IT</div><div class="v" id="__ID__-freeze-txt"></div></div>
+    </div>
+    <div id="__ID__-hud">
+      <svg id="__ID__-svg" viewBox="0 0 1920 1080">
+        <polyline id="__ID__-path" fill="none" stroke="#5cf2ff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.9" points="960,540 960,540"></polyline>
+        <g id="__ID__-ghost">
+          <circle id="__ID__-ring" cx="0" cy="0" r="26" fill="none" stroke="#5cf2ff" stroke-width="3"></circle>
+          <circle cx="0" cy="0" r="4" fill="#5cf2ff"></circle>
+          <line x1="-40" y1="0" x2="-30" y2="0" stroke="#5cf2ff" stroke-width="3"></line>
+          <line x1="30" y1="0" x2="40" y2="0" stroke="#5cf2ff" stroke-width="3"></line>
+          <line x1="0" y1="-40" x2="0" y2="-30" stroke="#5cf2ff" stroke-width="3"></line>
+          <line x1="0" y1="30" x2="0" y2="40" stroke="#5cf2ff" stroke-width="3"></line>
+        </g>
+        <g id="__ID__-edge" opacity="0"><path d="M0,-22 L26,0 L0,22 Z" fill="#5cf2ff"></path></g>
+        <g id="__ID__-cross" stroke="#ffffff" stroke-width="3" opacity="0.95">
+          <line x1="938" y1="540" x2="952" y2="540"></line><line x1="968" y1="540" x2="982" y2="540"></line>
+          <line x1="960" y1="518" x2="960" y2="532"></line><line x1="960" y1="548" x2="960" y2="562"></line>
+        </g>
+      </svg>
+
+      <div class="__ID__-tag">
+        <div class="live"><div class="dot"></div><span>GHOST · LIVE PREDICTION</span></div>
+        <div class="sub">__SUBTITLE__</div>
+      </div>
+
+      <div class="__ID__-panel" id="__ID__-flickp">
+        <div class="row"><span class="lbl">AIM IN 0.25 S</span><span class="big"><span id="__ID__-arrow">·</span><span id="__ID__-deg">0°</span></span></div>
+        <div class="state" id="__ID__-fstate">HOLDING</div>
+      </div>
+      <div class="__ID__-panel" id="__ID__-firep">
+        <div class="row"><span class="lbl">NEXT SHOT · 0.5 S</span><span class="big" id="__ID__-pct">0%</span></div>
+        <div class="bar"><div id="__ID__-bar"></div></div>
+        <div class="state" id="__ID__-state">TRACKING</div>
+      </div>
+
+      <div class="__ID__-call" id="__ID__-fcall">✓ FLICK CALLED</div>
+      <div class="__ID__-call" id="__ID__-call">✓ SHOT CALLED</div>
+      <div class="__ID__-kill" id="__ID__-kill">ELIMINATION</div>
+    </div>
+  </div>
+
+  <script type="application/json" id="__ID__-data">__DATA__</script>
+  <script>
+    (function () {
+      const ID = "__ID__";
+      const D = JSON.parse(document.getElementById(ID + "-data").textContent);
+      const CFG = __CFG__;
+      const W = 1920, H = 1080, CX = 960, CY = 540;
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const nSteps = D.pred.fire.length, nFrames = D.actual.fire.length;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const RH = CFG.reticleHorizon;
+      // "Next shot" uses the onset head when the model has one (v2), else the fire head.
+      const SHOT = D.pred.onset || D.pred.fire;
+      const stepTime = (j) => j / D.step_fps + D.step_offset;
+
+      // Scene time -> footage time (a freeze holds one frame).
+      function footageTime(t) {
+        const f = CFG.freeze;
+        if (!f) return t;
+        if (t < f.at) return t;
+        if (t < f.at + f.hold) return f.at;
+        return t - f.hold;
+      }
+      // Causal lookup: the prediction made at step j (from frames up to j) is shown from j on.
+      // Never interpolate toward step j+1, which would leak the future.
+      const stepAt = (ft) => clamp(Math.floor((ft - D.step_offset) * D.step_fps), 0, nSteps - 1);
+
+      // Shot onsets in the footage, and whether GHOST called them (and how early).
+      const shots = [];
+      {
+        const fire = D.actual.fire;
+        let lastFire = -999;
+        for (let i = 0; i < nFrames; i++) {
+          if (fire[i] && i - lastFire > 12) {
+            const t = i / D.src_fps;
+            let j = Math.floor((t - D.step_offset) * D.step_fps) - 1;  // last prediction before the shot
+            let lead = -1;
+            if (j >= 0 && SHOT[j][1] >= CFG.threshold) {
+              let k = j;
+              while (k > 0 && SHOT[k - 1][1] >= CFG.threshold) k--;
+              lead = t - stepTime(k);
+            }
+            shots.push({ t, called: lead >= 0, lead });
+          }
+          if (fire[i]) lastFire = i;
+        }
+      }
+
+      // Flick calls: from a still crosshair, GHOST predicts a turn of 8+ degrees within 250 ms.
+      // Checked against what the player actually did over those 250 ms.
+      const flicks = [];
+      {
+        let lastCall = -99;
+        for (let j = 1; j < nSteps; j++) {
+          const p = D.pred.aim[j][RH][0], prevMove = Math.abs(D.pred.aim_true[j - 1][0][0]);
+          if (Math.abs(p) < 8 || prevMove > 1 || j - lastCall < 8) continue;
+          const tr = D.pred.aim_true[j][RH][0];
+          const ok = Math.sign(tr) === Math.sign(p) && Math.abs(tr) >= 0.5 * Math.abs(p);
+          flicks.push({ t: stepTime(j) + D.horizons_ms[RH] / 1000, ok, deg: Math.abs(tr), dir: tr > 0 ? "LEFT" : "RIGHT" });
+          lastCall = j;
+        }
+      }
+
+      function project(dyaw, dpitch, fov) {
+        const f = (W / 2) / Math.tan((fov * Math.PI) / 360);
+        const a = (dyaw * Math.PI) / 180, b = (dpitch * Math.PI) / 180;
+        if (Math.abs(dyaw) > 80) return { x: dyaw > 0 ? -9999 : 9999, y: CY, off: true };
+        const x = CX - f * Math.tan(a), y = CY + f * Math.tan(b) / Math.cos(a);
+        return { x, y, off: x < 40 || x > W - 40 || y < 40 || y > H - 40 };
+      }
+
+      function latest(events, ft, span) {  // the most recent event within `span` seconds, if any
+        let best = null;
+        for (const e of events) if (ft >= e.t && ft - e.t < span) best = e;
+        return best;
+      }
+
+      function render(t) {
+        const ft = footageTime(t);
+        const fi = clamp(Math.floor(ft * D.src_fps), 0, nFrames - 1);
+        const j = stepAt(ft);
+        const fov = D.fov[fi];
+
+        // Ghost aim path and reticle.
+        const a = D.pred.aim[j];
+        const pts = [`${CX},${CY}`];
+        let reticle = null;
+        for (let h = 0; h < D.horizons_ms.length; h++) {
+          const p = project(a[h][0], a[h][1], fov);
+          if (!p.off) pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+          if (h === RH) reticle = p;
+        }
+        $("path").setAttribute("points", pts.join(" "));
+        const conf = D.pred.aim_conf[j][RH][0];
+        if (reticle && !reticle.off) {
+          $("ghost").setAttribute("transform", `translate(${reticle.x.toFixed(1)},${reticle.y.toFixed(1)})`);
+          $("ghost").setAttribute("opacity", "1");
+          $("ring").setAttribute("r", (20 + (1 - conf) * 26).toFixed(1));
+          $("edge").setAttribute("opacity", "0");
+        } else if (reticle) {
+          $("ghost").setAttribute("opacity", "0");
+          const left = reticle.x < CX;
+          $("edge").setAttribute("transform", `translate(${left ? 70 : W - 70},${CY}) rotate(${left ? 180 : 0})`);
+          $("edge").setAttribute("opacity", "1");
+        }
+
+        // Aim panel: the predicted turn over the next 250 ms.
+        const dy = a[RH][0];
+        const deg = Math.round(Math.abs(dy));
+        const moving = deg >= 4;
+        $("arrow").textContent = moving ? (dy > 0 ? "◀" : "▶") : "·";
+        $("deg").textContent = `${deg}°`;
+        $("fstate").textContent = deg >= 8 ? `FLICK ${dy > 0 ? "LEFT" : "RIGHT"}` : moving ? "ADJUSTING" : "HOLDING";
+        $("fstate").style.color = deg >= 8 ? "#5cf2ff" : "rgba(244,247,250,0.75)";
+
+        // Shot panel: chance the next shot starts within 0.5 s. While the player is already
+        // shooting, the question does not apply, so it says FIRING instead of a number.
+        const firing = D.actual.fire[fi] > 0;
+        const pf = SHOT[j][1];
+        $("pct").textContent = firing ? "—" : Math.round(pf * 100) + "%";
+        $("bar").style.transform = `scaleX(${firing ? 0 : pf.toFixed(3)})`;
+        const hot = !firing && pf >= CFG.threshold;
+        $("state").textContent = firing ? "FIRING" : hot ? "SHOT INCOMING" : "TRACKING";
+        $("state").style.color = firing ? "#ffb86b" : hot ? "#5cf2ff" : "rgba(244,247,250,0.75)";
+
+        // Verdicts: only the latest one shows, for one second.
+        const s = latest(shots, ft, 1.0);
+        $("call").style.opacity = s ? Math.min(1, (ft - s.t) / 0.08).toFixed(3) : "0";
+        if (s) {
+          $("call").textContent = s.called ? `✓ SHOT CALLED · ${Math.round(s.lead * 1000)} MS EARLY` : "✗ SHOT NOT CALLED";
+          $("call").style.borderColor = $("call").style.color = s.called ? "var(--good)" : "var(--bad)";
+        }
+        const fl = latest(flicks, ft, 1.0);
+        $("fcall").style.opacity = fl ? Math.min(1, (ft - fl.t) / 0.08).toFixed(3) : "0";
+        if (fl) {
+          $("fcall").textContent = fl.ok ? `✓ FLICK CALLED · ${Math.round(fl.deg)}° ${fl.dir}` : "✗ FLICK CALL WRONG";
+          $("fcall").style.borderColor = $("fcall").style.color = fl.ok ? "var(--good)" : "var(--bad)";
+        }
+
+        // Kill banner.
+        let killOp = 0;
+        for (const e of D.events) {
+          if (e.kind !== "kill") continue;
+          const dt = ft - e.t;
+          if (dt >= 0 && dt < 1.6) {
+            killOp = dt > 1.3 ? (1.6 - dt) / 0.3 : 1;
+            $("kill").textContent = e.headshot ? "HEADSHOT" : "ELIMINATION";
+          }
+        }
+        $("kill").style.opacity = killOp.toFixed(3);
+
+        // Freeze-frame: spell out the call as it stood at that instant.
+        const fz = CFG.freeze;
+        let fOp = 0;
+        if (fz && t >= fz.at && t < fz.at + fz.hold) {
+          const dt = t - fz.at, left = fz.at + fz.hold - t;
+          fOp = Math.min(1, dt / 0.12, left / 0.12);
+          const jz = stepAt(fz.at);
+          const p = SHOT[jz];
+          const shot = p[0] >= CFG.threshold ? "SHOT WITHIN 0.25 S" : p[1] >= CFG.threshold ? "SHOT WITHIN 0.5 S" : "NO SHOT YET";
+          const z = D.pred.aim[jz][RH][0];
+          const aimTxt = Math.abs(z) < 4 ? "AIM HOLDS" : `FLICK ${Math.round(Math.abs(z))}° ${z > 0 ? "LEFT" : "RIGHT"}`;
+          $("freeze-txt").textContent = `${aimTxt} · ${shot}`;
+          const pulse = 1 + 0.12 * Math.sin(dt * Math.PI * 4);
+          $("ring").setAttribute("r", (24 * pulse).toFixed(1));
+          $("path").setAttribute("stroke-width", "5");
+        } else {
+          $("path").setAttribute("stroke-width", "3");
+        }
+        $("freeze").style.opacity = fOp.toFixed(3);
+      }
+
+      const clock = {};
+      let _t = 0;
+      Object.defineProperty(clock, "t", { get: () => _t, set: (v) => { _t = v; render(v); } });
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: __DUR__, duration: __DUR__, ease: "none" }, 0);
+      render(0);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

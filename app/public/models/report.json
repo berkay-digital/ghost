@@ -1,0 +1,658 @@
+{
+ "data": {
+  "matches": 318,
+  "train": 233,
+  "val": 43,
+  "test": 42,
+  "rounds": 6450,
+  "maps": [
+   "de_ancient",
+   "de_anubis",
+   "de_cache",
+   "de_dust2",
+   "de_inferno",
+   "de_mirage",
+   "de_nuke",
+   "de_overpass"
+  ],
+  "snapshots": 1102599,
+  "player_rows": 8364675
+ },
+ "models": [
+  {
+   "key": "win",
+   "name": "Win odds",
+   "question": "Who wins this round, right now?",
+   "inputs": [
+    "players alive and their health",
+    "armour, guns, grenades and money",
+    "bomb state and time",
+    "where both teams stand relative to each site",
+    "each player's form so far in the match"
+   ],
+   "algorithm": "Gradient-boosted trees (LightGBM), monotone in players alive and health, calibrated on held-out matches",
+   "metrics": [
+    {
+     "label": "AUC",
+     "model": "0.86",
+     "baseline": "0.81",
+     "baseline_label": "players alive, bomb and time"
+    },
+    {
+     "label": "Brier score (lower is better)",
+     "model": "0.151",
+     "baseline": "0.171",
+     "baseline_label": "players alive, bomb and time"
+    }
+   ],
+   "calibration": [
+    {
+     "pred": 0.023,
+     "actual": 0.031,
+     "n": 24539
+    },
+    {
+     "pred": 0.112,
+     "actual": 0.111,
+     "n": 4803
+    },
+    {
+     "pred": 0.277,
+     "actual": 0.292,
+     "n": 8816
+    },
+    {
+     "pred": 0.477,
+     "actual": 0.427,
+     "n": 17371
+    },
+    {
+     "pred": 0.549,
+     "actual": 0.499,
+     "n": 18032
+    },
+    {
+     "pred": 0.686,
+     "actual": 0.666,
+     "n": 2838
+    },
+    {
+     "pred": 0.722,
+     "actual": 0.733,
+     "n": 10864
+    },
+    {
+     "pred": 0.858,
+     "actual": 0.735,
+     "n": 5514
+    },
+    {
+     "pred": 0.965,
+     "actual": 0.936,
+     "n": 18738
+    }
+   ],
+   "importance": [
+    {
+     "feature": "CT equipment value",
+     "gain": 0.1463
+    },
+    {
+     "feature": "T equipment value",
+     "gain": 0.132
+    },
+    {
+     "feature": "T players alive",
+     "gain": 0.1006
+    },
+    {
+     "feature": "T players with armour",
+     "gain": 0.0984
+    },
+    {
+     "feature": "CT players with armour",
+     "gain": 0.0924
+    },
+    {
+     "feature": "T helmets",
+     "gain": 0.0716
+    },
+    {
+     "feature": "CT health",
+     "gain": 0.063
+    },
+    {
+     "feature": "CT players alive",
+     "gain": 0.0477
+    },
+    {
+     "feature": "CT rifles",
+     "gain": 0.0446
+    },
+    {
+     "feature": "T health",
+     "gain": 0.0435
+    }
+   ],
+   "by_time": [
+    {
+     "label": "0s in",
+     "model": 0.653,
+     "baseline": 0.505
+    },
+    {
+     "label": "15s in",
+     "model": 0.67,
+     "baseline": 0.557
+    },
+    {
+     "label": "30s in",
+     "model": 0.719,
+     "baseline": 0.656
+    },
+    {
+     "label": "45s in",
+     "model": 0.771,
+     "baseline": 0.741
+    },
+    {
+     "label": "60s in",
+     "model": 0.804,
+     "baseline": 0.796
+    },
+    {
+     "label": "75s in",
+     "model": 0.82,
+     "baseline": 0.812
+    }
+   ]
+  },
+  {
+   "key": "site",
+   "name": "Site call",
+   "question": "Where will the bomb go down?",
+   "inputs": [
+    "T and CT positions near each site",
+    "smokes and fires on each site",
+    "bomb carrier",
+    "time and economy"
+   ],
+   "algorithm": "Gradient-boosted trees, trained on rounds with a plant, calibrated on held-out matches",
+   "metrics": [
+    {
+     "label": "AUC",
+     "model": "0.84",
+     "baseline": "0.57",
+     "baseline_label": "the map's usual site"
+    }
+   ],
+   "calibration": null,
+   "importance": [
+    {
+     "feature": "Closest T to B",
+     "gain": 0.3133
+    },
+    {
+     "feature": "Closest T to A",
+     "gain": 0.2194
+    },
+    {
+     "feature": "Ts near B",
+     "gain": 0.0765
+    },
+    {
+     "feature": "Ts near A",
+     "gain": 0.0691
+    },
+    {
+     "feature": "Map",
+     "gain": 0.0264
+    },
+    {
+     "feature": "CTs near A",
+     "gain": 0.0251
+    },
+    {
+     "feature": "T best player's form",
+     "gain": 0.0241
+    },
+    {
+     "feature": "Closest CT to A",
+     "gain": 0.0227
+    },
+    {
+     "feature": "Closest CT to B",
+     "gain": 0.0223
+    },
+    {
+     "feature": "CT best player's form",
+     "gain": 0.0209
+    }
+   ],
+   "by_time": [
+    {
+     "label": "30 s+ before",
+     "model": 0.607,
+     "baseline": 0.531
+    },
+    {
+     "label": "15 to 30s before",
+     "model": 0.817,
+     "baseline": 0.573
+    },
+    {
+     "label": "5 to 15s before",
+     "model": 0.944,
+     "baseline": 0.572
+    },
+    {
+     "label": "0 to 5s before",
+     "model": 0.965,
+     "baseline": 0.573
+    }
+   ]
+  },
+  {
+   "key": "death",
+   "name": "Next death",
+   "question": "Who dies in the next five seconds?",
+   "inputs": [
+    "distance to the nearest enemies",
+    "health, armour and gun",
+    "teammates nearby",
+    "flashes",
+    "callout and time"
+   ],
+   "algorithm": "Gradient-boosted trees per player, calibrated on held-out matches",
+   "metrics": [
+    {
+     "label": "AUC",
+     "model": "0.88",
+     "baseline": "0.81",
+     "baseline_label": "closest to an enemy"
+    },
+    {
+     "label": "Flagged player is the one who dies",
+     "model": "55%",
+     "baseline": "39%",
+     "baseline_label": "closest to an enemy"
+    }
+   ],
+   "calibration": [
+    {
+     "pred": 0.02,
+     "actual": 0.019,
+     "n": 684699
+    },
+    {
+     "pred": 0.137,
+     "actual": 0.136,
+     "n": 82594
+    },
+    {
+     "pred": 0.24,
+     "actual": 0.242,
+     "n": 34954
+    },
+    {
+     "pred": 0.348,
+     "actual": 0.34,
+     "n": 16341
+    },
+    {
+     "pred": 0.449,
+     "actual": 0.43,
+     "n": 7474
+    },
+    {
+     "pred": 0.549,
+     "actual": 0.539,
+     "n": 6756
+    },
+    {
+     "pred": 0.649,
+     "actual": 0.668,
+     "n": 1382
+    },
+    {
+     "pred": 0.728,
+     "actual": 0.727,
+     "n": 670
+    },
+    {
+     "pred": 0.852,
+     "actual": 0.859,
+     "n": 432
+    }
+   ],
+   "importance": [
+    {
+     "feature": "Distance to nearest enemy",
+     "gain": 0.337
+    },
+    {
+     "feature": "Enemies within 20 m",
+     "gain": 0.0759
+    },
+    {
+     "feature": "Teammates alive",
+     "gain": 0.0536
+    },
+    {
+     "feature": "Enemies within 38 m",
+     "gain": 0.0446
+    },
+    {
+     "feature": "Speed",
+     "gain": 0.0389
+    },
+    {
+     "feature": "Health",
+     "gain": 0.0355
+    },
+    {
+     "feature": "T health",
+     "gain": 0.0297
+    },
+    {
+     "feature": "Distance to B",
+     "gain": 0.0291
+    },
+    {
+     "feature": "Position x",
+     "gain": 0.0278
+    },
+    {
+     "feature": "Height",
+     "gain": 0.0261
+    }
+   ],
+   "by_time": null
+  },
+  {
+   "key": "kill",
+   "name": "Duels",
+   "question": "Who gets the next kill?",
+   "inputs": [
+    "the same player view as next death"
+   ],
+   "algorithm": "Gradient-boosted trees per player; a duel's favourite combines both players' kill and death odds",
+   "metrics": [
+    {
+     "label": "AUC",
+     "model": "0.86",
+     "baseline": "0.79",
+     "baseline_label": "closest to an enemy"
+    }
+   ],
+   "calibration": [
+    {
+     "pred": 0.022,
+     "actual": 0.021,
+     "n": 684272
+    },
+    {
+     "pred": 0.143,
+     "actual": 0.136,
+     "n": 98611
+    },
+    {
+     "pred": 0.239,
+     "actual": 0.247,
+     "n": 37614
+    },
+    {
+     "pred": 0.344,
+     "actual": 0.35,
+     "n": 11216
+    },
+    {
+     "pred": 0.455,
+     "actual": 0.418,
+     "n": 2342
+    },
+    {
+     "pred": 0.532,
+     "actual": 0.532,
+     "n": 1240
+    }
+   ],
+   "importance": [
+    {
+     "feature": "Distance to nearest enemy",
+     "gain": 0.3528
+    },
+    {
+     "feature": "Enemies within 20 m",
+     "gain": 0.0694
+    },
+    {
+     "feature": "T health",
+     "gain": 0.0572
+    },
+    {
+     "feature": "Enemies within 38 m",
+     "gain": 0.0543
+    },
+    {
+     "feature": "Kills so far",
+     "gain": 0.0441
+    },
+    {
+     "feature": "Speed",
+     "gain": 0.0316
+    },
+    {
+     "feature": "Position x",
+     "gain": 0.0305
+    },
+    {
+     "feature": "Distance to B",
+     "gain": 0.0291
+    },
+    {
+     "feature": "Height",
+     "gain": 0.0276
+    },
+    {
+     "feature": "Position y",
+     "gain": 0.0275
+    }
+   ],
+   "by_time": null
+  },
+  {
+   "key": "nade",
+   "name": "Next grenade",
+   "question": "What does this player throw in the next three seconds, and where does it land?",
+   "inputs": [
+    "position, height and facing",
+    "grenades held",
+    "callout, time and side"
+   ],
+   "algorithm": "Gradient-boosted trees for the grenade type; the landing spot comes from the five most similar throws in training matches",
+   "metrics": [
+    {
+     "label": "Smoke / flash / molotov / HE AUC",
+     "model": "0.90 / 0.89 / 0.93 / 0.92",
+     "baseline": "0.50",
+     "baseline_label": "guessing"
+    },
+    {
+     "label": "Landing spot, median error",
+     "model": "2.8 m",
+     "baseline": "8.8 m",
+     "baseline_label": "usual spot from that callout"
+    }
+   ],
+   "calibration": null,
+   "importance": [
+    {
+     "feature": "Round time",
+     "gain": 0.1236
+    },
+    {
+     "feature": "Speed",
+     "gain": 0.0673
+    },
+    {
+     "feature": "Position y",
+     "gain": 0.0564
+    },
+    {
+     "feature": "Distance to B",
+     "gain": 0.0548
+    },
+    {
+     "feature": "Position x",
+     "gain": 0.0546
+    },
+    {
+     "feature": "Distance to nearest enemy",
+     "gain": 0.0525
+    },
+    {
+     "feature": "Distance to A",
+     "gain": 0.0497
+    },
+    {
+     "feature": "Height",
+     "gain": 0.047
+    },
+    {
+     "feature": "Facing (y)",
+     "gain": 0.0371
+    },
+    {
+     "feature": "Facing (x)",
+     "gain": 0.0365
+    }
+   ],
+   "by_time": null
+  },
+  {
+   "key": "ghost",
+   "name": "Ghost paths",
+   "question": "Where is each player one, two and three seconds from now?",
+   "inputs": [
+    "position, velocity and facing",
+    "callout, side and time",
+    "enemies and teammates nearby"
+   ],
+   "algorithm": "Gradient-boosted trees per map, one per axis and horizon",
+   "metrics": [
+    {
+     "label": "Error at 3 s, moving players",
+     "model": "3.5 m",
+     "baseline": "8.0 m",
+     "baseline_label": "keep moving in a straight line"
+    },
+    {
+     "label": "Error at 3 s, everyone",
+     "model": "2.9 m",
+     "baseline": "5.7 m",
+     "baseline_label": "standing still"
+    }
+   ],
+   "calibration": null,
+   "importance": null,
+   "by_time": [
+    {
+     "label": "1s",
+     "model": 1.0562500000000001,
+     "baseline": 1.66125
+    },
+    {
+     "label": "2s",
+     "model": 2.2825,
+     "baseline": 4.59875
+    },
+    {
+     "label": "3s",
+     "model": 3.5287499999999996,
+     "baseline": 7.953749999999999
+    }
+   ]
+  }
+ ],
+ "vision": {
+  "summary": "A separate experiment: a vision model that watches a player's screen and predicts their next shot and aim. The second version really reads the screen (black it out and its shot calls vanish), and it calls more shots before they happen, but neither version predicts aim better than assuming the crosshair stays still.",
+  "rows": [
+   {
+    "label": "Shot in the next 0.5 s (AUROC)",
+    "v1": "0.92",
+    "v1_hidden": "0.87",
+    "v2": "0.86",
+    "v2_black": "0.70"
+   },
+   {
+    "label": "Shots called 125 ms ahead",
+    "v1": "20%",
+    "v1_hidden": "22%",
+    "v2": "37%",
+    "v2_black": "0%"
+   },
+   {
+    "label": "Aim error 250 ms ahead (no-move guess 7.7\u00b0)",
+    "v1": "6.9\u00b0",
+    "v1_hidden": "8.0\u00b0",
+    "v2": "8.1\u00b0",
+    "v2_black": "8.2\u00b0"
+   },
+   {
+    "label": "Flick direction from a calm aim",
+    "v1": "71%",
+    "v1_hidden": "64%",
+    "v2": "57%",
+    "v2_black": "49%"
+   }
+  ]
+ },
+ "files": [
+  {
+   "name": "win.txt",
+   "size_mb": 0.3,
+   "description": "Win odds model (LightGBM text format)"
+  },
+  {
+   "name": "site.txt",
+   "size_mb": 0.4,
+   "description": "Site call model"
+  },
+  {
+   "name": "die.txt",
+   "size_mb": 7.1,
+   "description": "Next death model"
+  },
+  {
+   "name": "kill.txt",
+   "size_mb": 4.4,
+   "description": "Next kill model, used for duel odds"
+  },
+  {
+   "name": "nade.txt",
+   "size_mb": 69.7,
+   "description": "Next grenade type model"
+  },
+  {
+   "name": "nade_knn.pkl",
+   "size_mb": 33.5,
+   "description": "Landing spots of training throws, for grenade landing lookups"
+  },
+  {
+   "name": "ghost_<map>_<axis><seconds>.txt",
+   "size_mb": 108.6,
+   "description": "Ghost path models, 6 per map (48 files)"
+  },
+  {
+   "name": "calibration.json",
+   "size_mb": 0.0,
+   "description": "Probability calibration tables"
+  },
+  {
+   "name": "features.json",
+   "size_mb": 0.0,
+   "description": "Feature lists the models expect"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face { font-family: "Rajdhani"; font-weight: 500; src: url("assets/fonts/Rajdhani-Medium.ttf"); }
+    @font-face { font-family: "Rajdhani"; font-weight: 600; src: url("assets/fonts/Rajdhani-SemiBold.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: "Rajdhani", sans-serif; color: #f4f7fa; }
+    #intro-bg { position: absolute; inset: -40px; width: 2000px; height: 1160px; object-fit: cover; filter: blur(14px) saturate(0.6) brightness(0.35); }
+    #intro-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.85) 75%); }
+    #intro-flash { position: absolute; inset: 0; background: #dffbff; opacity: 0; }
+    #intro-title-wrap { opacity: 0; position: absolute; left: 0; right: 0; top: 370px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    #intro-title { font-size: 230px; font-weight: 600; letter-spacing: 0.32em; padding-left: 0.32em; line-height: 1; color: #f4f7fa;
+      text-shadow: 0 0 40px rgba(92, 242, 255, 0.55); }
+    #intro-sub { font-size: 44px; font-weight: 500; letter-spacing: 0.08em; color: #5cf2ff; }
+    .intro-line { opacity: 0; position: absolute; left: 0; right: 0; text-align: center; font-size: 60px; font-weight: 600; letter-spacing: 0.03em; }
+    #intro-l1 { top: 380px; }
+    #intro-l2 { top: 480px; }
+    #intro-l3 { top: 600px; font-size: 46px; font-weight: 500; }
+    #intro-l3 b { color: #5cf2ff; font-weight: 600; }
+    #intro-reticle { position: absolute; left: 960px; top: 490px; width: 0; height: 0; }
+    #intro-reticle svg { position: absolute; left: -300px; top: -300px; width: 600px; height: 600px; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <img id="intro-bg" src="assets/intro-bg.png" alt="">
+    <div id="intro-shade"></div>
+    <div id="intro-reticle"><svg viewBox="-300 -300 600 600">
+      <circle id="intro-ring" cx="0" cy="0" r="250" fill="none" stroke="#5cf2ff" stroke-width="3" stroke-dasharray="1571" stroke-dashoffset="1571" opacity="0.6"></circle>
+    </svg></div>
+    <div id="intro-title-wrap">
+      <div id="intro-title">GHOST</div>
+      <div id="intro-sub">AN AI THAT WATCHES PRO COUNTER-STRIKE AND CALLS THE NEXT MOVE</div>
+    </div>
+    <div class="intro-line" id="intro-l1">It learned from pro CS2 matches, through each player's eyes.</div>
+    <div class="intro-line" id="intro-l2">Tested on matches it has never seen.</div>
+    <div class="intro-line" id="intro-l3"><b>Cyan</b> is its guess. White is what the pro really did.</div>
+    <div id="intro-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const HIT = 0.51; // opening hit in the soundtrack
+      tl.fromTo("#intro-bg", { scale: 1.08 }, { scale: 1.0, duration: 9.44, ease: "none" }, 0);
+      // Opening hit: flash and title.
+      tl.fromTo("#intro-flash", { opacity: 0 }, { opacity: 0.85, duration: 0.04, immediateRender: false }, HIT - 0.02);
+      tl.to("#intro-flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, HIT + 0.02);
+      tl.fromTo("#intro-title-wrap", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, HIT);
+      tl.fromTo("#intro-ring", { attr: { "stroke-dashoffset": 1571 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power2.inOut", immediateRender: false }, HIT);
+      tl.to("#intro-ring", { opacity: 0, duration: 0.4 }, 4.0);
+      tl.to("#intro-title-wrap", { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" }, 4.1);
+      // Setup lines.
+      tl.fromTo("#intro-l1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 4.7);
+      tl.fromTo("#intro-l2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 6.1);
+      tl.fromTo("#intro-l3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 7.3);
+      tl.to(["#intro-l1", "#intro-l2", "#intro-l3"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 9.1);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>

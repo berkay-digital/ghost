@@ -1,0 +1,1202 @@
+[
+ {
+  "file": "shards/map=de_inferno/match=8baf6ac889/000002.tar",
+  "split": "val",
+  "map": "de_inferno",
+  "bytes": 1692917760
+ },
+ {
+  "file": "shards/map=de_nuke/match=2935252f3a/000002.tar",
+  "split": "val",
+  "map": "de_nuke",
+  "bytes": 1255331840
+ },
+ {
+  "file": "shards/map=de_cache/match=aa04aa02f4/000001.tar",
+  "split": "val",
+  "map": "de_cache",
+  "bytes": 1264138240
+ },
+ {
+  "file": "shards/map=de_overpass/match=f721ff3d34/000000.tar",
+  "split": "val",
+  "map": "de_overpass",
+  "bytes": 1774725120
+ },
+ {
+  "file": "shards/map=de_anubis/match=a2425f010e/000001.tar",
+  "split": "val",
+  "map": "de_anubis",
+  "bytes": 1167994880
+ },
+ {
+  "file": "shards/map=de_ancient/match=57ea75bb50/000001.tar",
+  "split": "val",
+  "map": "de_ancient",
+  "bytes": 1442734080
+ },
+ {
+  "file": "shards/map=de_dust2/match=d6fcc4d61b/000000.tar",
+  "split": "val",
+  "map": "de_dust2",
+  "bytes": 1227816960
+ },
+ {
+  "file": "shards/map=de_mirage/match=08032e310d/000001.tar",
+  "split": "val",
+  "map": "de_mirage",
+  "bytes": 1080012800
+ },
+ {
+  "file": "shards/map=de_ancient/match=9952958a59/000004.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1180723200
+ },
+ {
+  "file": "shards/map=de_anubis/match=b104b3c679/000001.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1152133120
+ },
+ {
+  "file": "shards/map=de_nuke/match=81d8f67208/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1858048000
+ },
+ {
+  "file": "shards/map=de_cache/match=bfee37b117/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1786245120
+ },
+ {
+  "file": "shards/map=de_dust2/match=da2c329484/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1469921280
+ },
+ {
+  "file": "shards/map=de_inferno/match=40f55b47aa/000000.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1935513600
+ },
+ {
+  "file": "shards/map=de_nuke/match=60b13cd840/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1537351680
+ },
+ {
+  "file": "shards/map=de_cache/match=b980829b10/000001.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1598023680
+ },
+ {
+  "file": "shards/map=de_inferno/match=9a8cf5186b/000004.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1830686720
+ },
+ {
+  "file": "shards/map=de_dust2/match=be9377ab56/000002.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1433692160
+ },
+ {
+  "file": "shards/map=de_cache/match=60eb9fd58b/000004.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1661491200
+ },
+ {
+  "file": "shards/map=de_cache/match=8869c9fac7/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1612636160
+ },
+ {
+  "file": "shards/map=de_dust2/match=b622e9b30d/000002.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1018347520
+ },
+ {
+  "file": "shards/map=de_inferno/match=c896b32b66/000001.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1684592640
+ },
+ {
+  "file": "shards/map=de_ancient/match=3cbb3d0ace/000000.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1696737280
+ },
+ {
+  "file": "shards/map=de_inferno/match=106344b160/000002.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1587834880
+ },
+ {
+  "file": "shards/map=de_ancient/match=397b5709e4/000000.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 2095360000
+ },
+ {
+  "file": "shards/map=de_mirage/match=450ff03109/000001.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1122549760
+ },
+ {
+  "file": "shards/map=de_ancient/match=ba9018203e/000001.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1283133440
+ },
+ {
+  "file": "shards/map=de_cache/match=0927a70c7c/000001.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1541416960
+ },
+ {
+  "file": "shards/map=de_ancient/match=d87a4aef0a/000001.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1649367040
+ },
+ {
+  "file": "shards/map=de_inferno/match=81a0a09274/000001.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1459988480
+ },
+ {
+  "file": "shards/map=de_nuke/match=6e7601523b/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1323192320
+ },
+ {
+  "file": "shards/map=de_inferno/match=fe4ced5826/000001.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1825208320
+ },
+ {
+  "file": "shards/map=de_overpass/match=b9c5ff46b8/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1426083840
+ },
+ {
+  "file": "shards/map=de_mirage/match=cdfca5ac09/000002.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1322946560
+ },
+ {
+  "file": "shards/map=de_overpass/match=5f7369b22f/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1516032000
+ },
+ {
+  "file": "shards/map=de_overpass/match=184beaaa84/000002.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1686661120
+ },
+ {
+  "file": "shards/map=de_mirage/match=4aa5bbf53f/000000.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1272217600
+ },
+ {
+  "file": "shards/map=de_overpass/match=1b1659553e/000001.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1945784320
+ },
+ {
+  "file": "shards/map=de_cache/match=17456b61f8/000000.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1578987520
+ },
+ {
+  "file": "shards/map=de_anubis/match=539a37142c/000001.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1459015680
+ },
+ {
+  "file": "shards/map=de_ancient/match=03e4fb1174/000002.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1083463680
+ },
+ {
+  "file": "shards/map=de_overpass/match=3e794f26bf/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1537310720
+ },
+ {
+  "file": "shards/map=de_mirage/match=6a64798da4/000004.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1018040320
+ },
+ {
+  "file": "shards/map=de_anubis/match=bccb2c37e1/000002.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1210030080
+ },
+ {
+  "file": "shards/map=de_cache/match=64eb64b544/000001.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1433835520
+ },
+ {
+  "file": "shards/map=de_dust2/match=89fcaa5b86/000002.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1704038400
+ },
+ {
+  "file": "shards/map=de_nuke/match=9a6f2d648f/000001.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1430292480
+ },
+ {
+  "file": "shards/map=de_inferno/match=40298d6e25/000000.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1534781440
+ },
+ {
+  "file": "shards/map=de_inferno/match=3ebb74e9ed/000001.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1719398400
+ },
+ {
+  "file": "shards/map=de_inferno/match=84b30fc784/000000.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1743523840
+ },
+ {
+  "file": "shards/map=de_nuke/match=931a8f42f1/000002.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1364090880
+ },
+ {
+  "file": "shards/map=de_dust2/match=7d1b9933c5/000002.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1093109760
+ },
+ {
+  "file": "shards/map=de_overpass/match=8acc666c5f/000001.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1697587200
+ },
+ {
+  "file": "shards/map=de_nuke/match=a3e4b14aea/000003.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1637376000
+ },
+ {
+  "file": "shards/map=de_cache/match=4b0229a5c7/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1522483200
+ },
+ {
+  "file": "shards/map=de_overpass/match=34096bc393/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1685196800
+ },
+ {
+  "file": "shards/map=de_cache/match=b13b66bdd2/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1138401280
+ },
+ {
+  "file": "shards/map=de_anubis/match=2615f21153/000004.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1690920960
+ },
+ {
+  "file": "shards/map=de_dust2/match=97c7693669/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1231667200
+ },
+ {
+  "file": "shards/map=de_nuke/match=2e6f691812/000002.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1412096000
+ },
+ {
+  "file": "shards/map=de_dust2/match=c493d9afef/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1631252480
+ },
+ {
+  "file": "shards/map=de_nuke/match=e8333ca991/000001.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1296578560
+ },
+ {
+  "file": "shards/map=de_ancient/match=861a4add48/000001.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1539194880
+ },
+ {
+  "file": "shards/map=de_anubis/match=27ba525493/000000.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1173893120
+ },
+ {
+  "file": "shards/map=de_dust2/match=6e05dd75e3/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1456609280
+ },
+ {
+  "file": "shards/map=de_nuke/match=2069017558/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1836738560
+ },
+ {
+  "file": "shards/map=de_dust2/match=273d7f8c27/000001.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1576273920
+ },
+ {
+  "file": "shards/map=de_cache/match=fc1d194897/000001.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1105080320
+ },
+ {
+  "file": "shards/map=de_anubis/match=bcbc3a6297/000005.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1200025600
+ },
+ {
+  "file": "shards/map=de_overpass/match=e5a33f37ad/000002.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1692549120
+ },
+ {
+  "file": "shards/map=de_mirage/match=223c411665/000000.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1561425920
+ },
+ {
+  "file": "shards/map=de_dust2/match=8e1b94a77d/000003.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1842841600
+ },
+ {
+  "file": "shards/map=de_ancient/match=ccf96f455e/000001.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1502586880
+ },
+ {
+  "file": "shards/map=de_mirage/match=cb8745df4f/000002.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1517998080
+ },
+ {
+  "file": "shards/map=de_dust2/match=478453ecdd/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1384796160
+ },
+ {
+  "file": "shards/map=de_overpass/match=5fdc67d845/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1813135360
+ },
+ {
+  "file": "shards/map=de_inferno/match=687dae70e3/000000.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 2100142080
+ },
+ {
+  "file": "shards/map=de_anubis/match=0a27703934/000005.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 969154560
+ },
+ {
+  "file": "shards/map=de_anubis/match=3824d90bcc/000002.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1546762240
+ },
+ {
+  "file": "shards/map=de_inferno/match=cfaab1d06d/000004.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1549813760
+ },
+ {
+  "file": "shards/map=de_anubis/match=4c1f4d3c4a/000001.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1207203840
+ },
+ {
+  "file": "shards/map=de_inferno/match=b641f6e4b6/000001.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1747978240
+ },
+ {
+  "file": "shards/map=de_inferno/match=0d06ed4ab4/000002.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1469685760
+ },
+ {
+  "file": "shards/map=de_overpass/match=8fcf7fd429/000001.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1732106240
+ },
+ {
+  "file": "shards/map=de_anubis/match=82ef3236b4/000000.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1461565440
+ },
+ {
+  "file": "shards/map=de_inferno/match=eb7d959b68/000002.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1487534080
+ },
+ {
+  "file": "shards/map=de_overpass/match=604974e166/000003.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1720760320
+ },
+ {
+  "file": "shards/map=de_dust2/match=21e79c0028/000001.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1602365440
+ },
+ {
+  "file": "shards/map=de_cache/match=68299cdbe9/000000.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1165803520
+ },
+ {
+  "file": "shards/map=de_nuke/match=5e7c1b1525/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1671178240
+ },
+ {
+  "file": "shards/map=de_nuke/match=29cab3c1cc/000001.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1477529600
+ },
+ {
+  "file": "shards/map=de_anubis/match=ab7f376736/000000.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1203179520
+ },
+ {
+  "file": "shards/map=de_overpass/match=d3b216b163/000003.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1555783680
+ },
+ {
+  "file": "shards/map=de_mirage/match=c847100c4d/000001.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1063587840
+ },
+ {
+  "file": "shards/map=de_overpass/match=5572fa8cbf/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1822146560
+ },
+ {
+  "file": "shards/map=de_anubis/match=d2c79f7cea/000002.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1376143360
+ },
+ {
+  "file": "shards/map=de_dust2/match=c17c046172/000001.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1810216960
+ },
+ {
+  "file": "shards/map=de_nuke/match=8fb183edf1/000001.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1413048320
+ },
+ {
+  "file": "shards/map=de_anubis/match=9a86990cea/000001.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1707182080
+ },
+ {
+  "file": "shards/map=de_inferno/match=bfcf70e93f/000001.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1992099840
+ },
+ {
+  "file": "shards/map=de_nuke/match=4cbb0e4b0f/000003.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1684592640
+ },
+ {
+  "file": "shards/map=de_cache/match=a938da5963/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1684746240
+ },
+ {
+  "file": "shards/map=de_cache/match=47d839db9c/000001.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1263708160
+ },
+ {
+  "file": "shards/map=de_dust2/match=6aed3f0c2a/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1380956160
+ },
+ {
+  "file": "shards/map=de_inferno/match=285b6fb4d6/000000.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1778094080
+ },
+ {
+  "file": "shards/map=de_dust2/match=b3355e2464/000003.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1005056000
+ },
+ {
+  "file": "shards/map=de_mirage/match=aa303db054/000003.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1522769920
+ },
+ {
+  "file": "shards/map=de_ancient/match=cac22e9c0c/000004.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1337200640
+ },
+ {
+  "file": "shards/map=de_anubis/match=1395239add/000003.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1369487360
+ },
+ {
+  "file": "shards/map=de_dust2/match=cbfbbc5c94/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1281976320
+ },
+ {
+  "file": "shards/map=de_ancient/match=e7def22aa7/000004.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1127925760
+ },
+ {
+  "file": "shards/map=de_anubis/match=fcfa9436a7/000000.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1524643840
+ },
+ {
+  "file": "shards/map=de_cache/match=a0d3b25a66/000003.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1392855040
+ },
+ {
+  "file": "shards/map=de_nuke/match=a4e9034e00/000001.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1461749760
+ },
+ {
+  "file": "shards/map=de_overpass/match=303c547535/000002.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1938657280
+ },
+ {
+  "file": "shards/map=de_cache/match=f84e02df31/000003.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1636608000
+ },
+ {
+  "file": "shards/map=de_nuke/match=5d2fa47a26/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1873776640
+ },
+ {
+  "file": "shards/map=de_overpass/match=feceea2486/000002.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1724190720
+ },
+ {
+  "file": "shards/map=de_overpass/match=a1e3fdd639/000001.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1279774720
+ },
+ {
+  "file": "shards/map=de_dust2/match=22cf775ba9/000002.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1564876800
+ },
+ {
+  "file": "shards/map=de_mirage/match=a4eee04105/000003.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1288591360
+ },
+ {
+  "file": "shards/map=de_mirage/match=bb1b4049f7/000003.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1117593600
+ },
+ {
+  "file": "shards/map=de_ancient/match=3120da642f/000003.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1807544320
+ },
+ {
+  "file": "shards/map=de_cache/match=89e827377f/000000.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1544990720
+ },
+ {
+  "file": "shards/map=de_nuke/match=24fb3a5980/000005.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1468497920
+ },
+ {
+  "file": "shards/map=de_cache/match=835f8ade21/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1426872320
+ },
+ {
+  "file": "shards/map=de_cache/match=596e36b437/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 814909440
+ },
+ {
+  "file": "shards/map=de_dust2/match=7def932888/000001.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1721692160
+ },
+ {
+  "file": "shards/map=de_inferno/match=6c0d298a29/000003.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1740728320
+ },
+ {
+  "file": "shards/map=de_inferno/match=b0990a0e75/000003.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1414963200
+ },
+ {
+  "file": "shards/map=de_cache/match=24e4415929/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1341716480
+ },
+ {
+  "file": "shards/map=de_inferno/match=5d75b53142/000001.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 904765440
+ },
+ {
+  "file": "shards/map=de_mirage/match=626a711d78/000001.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1140039680
+ },
+ {
+  "file": "shards/map=de_mirage/match=5d51492654/000000.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1401702400
+ },
+ {
+  "file": "shards/map=de_anubis/match=74cd8158e3/000000.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1745377280
+ },
+ {
+  "file": "shards/map=de_overpass/match=738268667e/000003.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1742725120
+ },
+ {
+  "file": "shards/map=de_overpass/match=2dde1d9d8e/000002.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1684838400
+ },
+ {
+  "file": "shards/map=de_ancient/match=f21dda9d0a/000001.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1350574080
+ },
+ {
+  "file": "shards/map=de_mirage/match=15b83c07eb/000001.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1608386560
+ },
+ {
+  "file": "shards/map=de_dust2/match=424714002a/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1589698560
+ },
+ {
+  "file": "shards/map=de_anubis/match=5e27bb8649/000003.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1783080960
+ },
+ {
+  "file": "shards/map=de_nuke/match=ad28df0d0f/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1592002560
+ },
+ {
+  "file": "shards/map=de_nuke/match=bd1c993ea7/000001.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1156239360
+ },
+ {
+  "file": "shards/map=de_ancient/match=689f15aa24/000005.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1300582400
+ },
+ {
+  "file": "shards/map=de_anubis/match=db9261a4f5/000001.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1187153920
+ },
+ {
+  "file": "shards/map=de_mirage/match=fe16eb0c84/000003.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1323079680
+ },
+ {
+  "file": "shards/map=de_cache/match=5ccf111fc4/000000.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1603983360
+ },
+ {
+  "file": "shards/map=de_mirage/match=43a870667f/000003.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1613629440
+ },
+ {
+  "file": "shards/map=de_ancient/match=6b860be38a/000001.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1445253120
+ },
+ {
+  "file": "shards/map=de_mirage/match=a0248b9b95/000003.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1486264320
+ },
+ {
+  "file": "shards/map=de_ancient/match=6b3aa4aab6/000003.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1018490880
+ },
+ {
+  "file": "shards/map=de_overpass/match=8a22b64006/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1627228160
+ },
+ {
+  "file": "shards/map=de_cache/match=2494cefffc/000002.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1657364480
+ },
+ {
+  "file": "shards/map=de_ancient/match=8a28096ee3/000002.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1376890880
+ },
+ {
+  "file": "shards/map=de_mirage/match=8081a19863/000001.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1139947520
+ },
+ {
+  "file": "shards/map=de_anubis/match=fe55588e17/000001.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1322577920
+ },
+ {
+  "file": "shards/map=de_overpass/match=b070705160/000003.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1269944320
+ },
+ {
+  "file": "shards/map=de_mirage/match=e38c977503/000000.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1172695040
+ },
+ {
+  "file": "shards/map=de_overpass/match=7f91d58289/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 1880995840
+ },
+ {
+  "file": "shards/map=de_overpass/match=e5c7755a70/000000.tar",
+  "split": "train",
+  "map": "de_overpass",
+  "bytes": 2044313600
+ },
+ {
+  "file": "shards/map=de_nuke/match=2ca69b85d8/000002.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1338613760
+ },
+ {
+  "file": "shards/map=de_nuke/match=7e6f1bf251/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1428684800
+ },
+ {
+  "file": "shards/map=de_anubis/match=56fe70f3ae/000004.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1174947840
+ },
+ {
+  "file": "shards/map=de_ancient/match=dc8e6f8439/000000.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1331169280
+ },
+ {
+  "file": "shards/map=de_mirage/match=c7c3c0f314/000002.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1655101440
+ },
+ {
+  "file": "shards/map=de_inferno/match=1b594f752c/000002.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1388687360
+ },
+ {
+  "file": "shards/map=de_mirage/match=34accdb5fb/000002.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1138196480
+ },
+ {
+  "file": "shards/map=de_ancient/match=fff8b1db98/000003.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1984880640
+ },
+ {
+  "file": "shards/map=de_cache/match=b1a4d497be/000000.tar",
+  "split": "train",
+  "map": "de_cache",
+  "bytes": 1649182720
+ },
+ {
+  "file": "shards/map=de_ancient/match=bd6ff88ab9/000000.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1804748800
+ },
+ {
+  "file": "shards/map=de_inferno/match=d0f5d2eff1/000000.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1516800000
+ },
+ {
+  "file": "shards/map=de_inferno/match=94181d3fd4/000001.tar",
+  "split": "train",
+  "map": "de_inferno",
+  "bytes": 1284044800
+ },
+ {
+  "file": "shards/map=de_ancient/match=3820a27958/000001.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1293680640
+ },
+ {
+  "file": "shards/map=de_anubis/match=4d8797ebc1/000001.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1385492480
+ },
+ {
+  "file": "shards/map=de_mirage/match=38cfb17387/000003.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1288806400
+ },
+ {
+  "file": "shards/map=de_nuke/match=89a2348b27/000000.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1447608320
+ },
+ {
+  "file": "shards/map=de_dust2/match=6465e7dedf/000000.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1371125760
+ },
+ {
+  "file": "shards/map=de_ancient/match=21a2853734/000000.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1396510720
+ },
+ {
+  "file": "shards/map=de_mirage/match=6c1a692c19/000002.tar",
+  "split": "train",
+  "map": "de_mirage",
+  "bytes": 1556674560
+ },
+ {
+  "file": "shards/map=de_ancient/match=f81462ca3d/000001.tar",
+  "split": "train",
+  "map": "de_ancient",
+  "bytes": 1548871680
+ },
+ {
+  "file": "shards/map=de_nuke/match=67ce9fafd2/000001.tar",
+  "split": "train",
+  "map": "de_nuke",
+  "bytes": 1279733760
+ },
+ {
+  "file": "shards/map=de_dust2/match=2b2b1b87de/000002.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1563668480
+ },
+ {
+  "file": "shards/map=de_anubis/match=dcf970a932/000003.tar",
+  "split": "train",
+  "map": "de_anubis",
+  "bytes": 1905807360
+ },
+ {
+  "file": "shards/map=de_dust2/match=c4a435b52b/000003.tar",
+  "split": "train",
+  "map": "de_dust2",
+  "bytes": 1559111680
+ },
+ {
+  "file": "shards/map=de_cache/match=37760d382b/000002.tar",
+  "split": "test",
+  "map": "de_cache",
+  "bytes": 1496954880
+ },
+ {
+  "file": "shards/map=de_nuke/match=784fc22bd3/000002.tar",
+  "split": "test",
+  "map": "de_nuke",
+  "bytes": 1306419200
+ },
+ {
+  "file": "shards/map=de_dust2/match=c5cf66818e/000002.tar",
+  "split": "test",
+  "map": "de_dust2",
+  "bytes": 1375498240
+ },
+ {
+  "file": "shards/map=de_anubis/match=6aa4e844dd/000003.tar",
+  "split": "test",
+  "map": "de_anubis",
+  "bytes": 1219379200
+ },
+ {
+  "file": "shards/map=de_ancient/match=fcd948c3b0/000001.tar",
+  "split": "test",
+  "map": "de_ancient",
+  "bytes": 1268992000
+ },
+ {
+  "file": "shards/map=de_ancient/match=a9ea9ec568/000002.tar",
+  "split": "test",
+  "map": "de_ancient",
+  "bytes": 1255618560
+ },
+ {
+  "file": "shards/map=de_mirage/match=9c36974d4a/000001.tar",
+  "split": "test",
+  "map": "de_mirage",
+  "bytes": 1207951360
+ },
+ {
+  "file": "shards/map=de_anubis/match=715f5bfc5a/000002.tar",
+  "split": "test",
+  "map": "de_anubis",
+  "bytes": 1323274240
+ },
+ {
+  "file": "shards/map=de_dust2/match=e528b9254a/000002.tar",
+  "split": "test",
+  "map": "de_dust2",
+  "bytes": 1521131520
+ },
+ {
+  "file": "shards/map=de_inferno/match=c0aef08ba3/000002.tar",
+  "split": "test",
+  "map": "de_inferno",
+  "bytes": 2117365760
+ },
+ {
+  "file": "shards/map=de_cache/match=130268e317/000002.tar",
+  "split": "test",
+  "map": "de_cache",
+  "bytes": 1718671360
+ },
+ {
+  "file": "shards/map=de_mirage/match=8da197afb6/000001.tar",
+  "split": "test",
+  "map": "de_mirage",
+  "bytes": 1199339520
+ },
+ {
+  "file": "shards/map=de_overpass/match=31755337a5/000002.tar",
+  "split": "test",
+  "map": "de_overpass",
+  "bytes": 1446031360
+ },
+ {
+  "file": "shards/map=de_inferno/match=f0b2d3c93d/000002.tar",
+  "split": "test",
+  "map": "de_inferno",
+  "bytes": 1240975360
+ },
+ {
+  "file": "shards/map=de_overpass/match=a3b8666eaa/000002.tar",
+  "split": "test",
+  "map": "de_overpass",
+  "bytes": 1331855360
+ },
+ {
+  "file": "shards/map=de_nuke/match=5595176c5c/000001.tar",
+  "split": "test",
+  "map": "de_nuke",
+  "bytes": 1703628800
+ }
+]

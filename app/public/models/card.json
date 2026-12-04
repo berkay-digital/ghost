@@ -1,0 +1,42 @@
+{
+ "trained_on": 233,
+ "tested_on": 42,
+ "items": [
+  {
+   "label": "Round winner at 30 s",
+   "model": "72%",
+   "baseline": "66%",
+   "baseline_label": "counting players alive"
+  },
+  {
+   "label": "Site, 15 to 30 s before plant",
+   "model": "82%",
+   "baseline": "57%",
+   "baseline_label": "map's usual site"
+  },
+  {
+   "label": "Next death flagged",
+   "model": "55%",
+   "baseline": "39%",
+   "baseline_label": "closest to an enemy"
+  },
+  {
+   "label": "Ghost path error, 3 s ahead",
+   "model": "3.5 m",
+   "baseline": "8.0 m",
+   "baseline_label": "straight-line guess"
+  },
+  {
+   "label": "Grenade landing spot",
+   "model": "2.8 m",
+   "baseline": "8.8 m",
+   "baseline_label": "usual spot from that area"
+  },
+  {
+   "label": "Win odds AUC",
+   "model": "0.86",
+   "baseline": "0.81",
+   "baseline_label": "players alive, bomb, time"
+  }
+ ]
+}

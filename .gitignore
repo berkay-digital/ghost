@@ -1,0 +1,15 @@
+data/
+runs/
+__pycache__/
+*.egg-info/
+.venv/
+*.env
+.env*
+app/*.env
+docs/design/
+docs/screens/
+video/ghost-film/node_modules/
+video/ghost-film/renders/
+video/ghost-film/.hyperframes/
+video/ghost-film/assets/moments/
+video/ghost-film/assets/intro-bg.png
