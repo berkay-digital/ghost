@@ -6,8 +6,7 @@ export const SITE = {
   ogImageAlt: "GHOST Counter-Strike 2 match reader showing Mirage as glowing line art with CT and T player wisps and 1 to 3 second ghost paths.",
   twitterCreator: "@berkay_digital",
   description: "GHOST replays a Counter-Strike 2 match on a top-down map and calls what happens next: the round winner, the bomb site, the next death and the next grenade.",
-  /** Set to the repository URL once the source is public; GitHub links stay hidden until then. */
-  github: null as string | null,
+  github: "https://github.com/berkay-digital/ghost",
   dataset: "https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset",
   datasetPage: "https://arnieramesh.com/counterstrike/",
   datasetName: "CounterStrike-1K",

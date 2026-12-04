@@ -18,8 +18,8 @@ export const Route = createFileRoute("/model")({
 const STEPS = [
   { text: "Get the code.", code: `git clone ${SITE.github ?? ""}.git\ncd ghost` },
   { text: "Install Python 3.12 dependencies with uv. Everything runs on a CPU.", code: "uv sync" },
-  { text: "Put the model bundle in runs/tactical and the floor plans in data/tactical/maps. Both are linked from the repository.", code: null },
-  { text: "Read a demo.", code: "uv run python -m ghost.tactical.analyze --demo match.dem --out analysis.json" },
+  { text: "Download the model bundle from GitHub Releases into runs/tactical.", code: `mkdir -p runs/tactical\ncurl -L ${SITE.github ?? ""}/releases/download/v1.0.0/ghost-tactical-models-v1.tar.gz | tar -xz -C runs/tactical` },
+  { text: "Read a demo.", code: "uv run python -m ghost.tactical.analyze --demo match.dem --out analysis.json --models runs/tactical --maps app/public/maps" },
 ]
 
 function ModelPage() {
