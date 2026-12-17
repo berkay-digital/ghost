@@ -40,11 +40,24 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
 })
 
+// Cookieless page views (self-hosted). Uploaded matches are private links named by a random
+// id, so they are counted as /process/_ and /match/_; sample matches keep their names.
+const PAGE_VIEW_FILTER = String.raw`window.__kp=function(t,p){var R=[[/^\/(process|match)\/[0-9a-f]{8}-[0-9a-f-]{27}/,"/$1/_",0]];function c(u,g){if(!u)return u;try{var x=new URL(u,location.origin);if(x.origin!==location.origin)return u;for(var i=0;i<R.length;i++)if(R[i][0].test(x.pathname)){if(g&&R[i][2])return null;x.pathname=x.pathname.replace(R[i][0],R[i][1]);if(g)delete p.title}return/^https?:/i.test(u)?x.href:x.pathname+x.search+x.hash}catch(e){return u}}var u=c(p.url,1);if(u===null)return null;p.url=u;p.referrer=c(p.referrer,0);return p}`
+
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: PAGE_VIEW_FILTER }} />
+        <script
+          defer
+          src="/_k/app.js"
+          data-website-id="e7551a9b-21e4-4dff-bfcb-dcd234010e96"
+          data-host-url="/_k"
+          data-domains="ghost.berkay.digital"
+          data-before-send="__kp"
+        />
       </head>
       <body>
         <Atmosphere />
