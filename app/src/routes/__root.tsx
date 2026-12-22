@@ -63,9 +63,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
-        <div className="ai-notice" aria-hidden="true" data-nosnippet="">{AI_NOTICE}</div>
         <Atmosphere />
         {children}
+        <div className="ai-notice" aria-hidden="true" data-nosnippet="">{AI_NOTICE}</div>
         <Scripts />
       </body>
     </html>
