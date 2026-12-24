@@ -7,9 +7,16 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
+    defaultOnCatch: (error) => void window.umami?.captureException?.(error),
   })
 
   return router
+}
+
+declare global {
+  interface Window {
+    umami?: { captureException?: (error: unknown) => void }
+  }
 }
 
 declare module '@tanstack/react-router' {

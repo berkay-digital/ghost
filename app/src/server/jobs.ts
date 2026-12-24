@@ -258,6 +258,7 @@ export async function putChunk(request: Request, id: string, offset: number): Pr
     return { received: u.received }
   } catch (e) {
     dropUpload(u)
+    if (!(e instanceof UploadError)) console.error("[ghost] upload part failed", e)
     throw e instanceof UploadError ? e : new UploadError("The upload did not finish. Try again.")
   } finally {
     u.busy = false
@@ -332,6 +333,7 @@ function run(job: Job): Promise<void> {
     )
     children.add(child)
     const timer = setTimeout(() => {
+      if (!job.finished) console.error("[ghost] analysis failed", new Error("Analyzer timed out"))
       emit(job, { stage: "error", message: "This demo took too long to read." })
       child.kill("SIGKILL")
     }, JOB_TIMEOUT_MS)
@@ -362,12 +364,18 @@ function run(job: Job): Promise<void> {
       clearTimeout(timer)
       remove(path.join(job.dir, "match.dem"))
       if (!job.finished) {
-        if (code !== 0) console.error(`[ghost] job ${job.id} failed (${code}):\n${errTail}`)
+        if (code !== 0) {
+          console.error(`[ghost] job ${job.id} failed (${code}):\n${errTail}`)
+          console.error("[ghost] analysis failed", new Error(`Analyzer exited with code ${code}`))
+        }
         emit(job, code === 0 ? { stage: "done", rounds: 0 } : { stage: "error", message: "Something went wrong while reading this demo." })
       }
       resolve()
     }
-    child.on("error", () => finish(1))
+    child.on("error", (e) => {
+      console.error("[ghost] analyzer error", e)
+      finish(1)
+    })
     child.on("close", finish)
   })
 }
