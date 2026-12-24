@@ -60,6 +60,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           data-host-url="/_k"
           data-domains="ghost.berkay.digital"
           data-before-send="__kp"
+          data-errors="true"
+          data-performance="true"
         />
       </head>
       <body>
