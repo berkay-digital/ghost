@@ -26,13 +26,14 @@ export function scrub(value, limit = 1000) {
     .slice(0, limit * 2)
     // Values that database libraries add to their messages.
     .replace(/(^|\n)(\s*)params: [\s\S]*?(?=\n\s+at |$)/g, '$1$2params: [redacted]')
-    .replace(/\)=\([^\n]*\)/g, ')=([redacted])')
+    .replace(/\)=\((?:[\s\S]{0,2000}?\)(?= (?:already|is not|is still|conflicts))|[^\n]*\)|[^\n]*)/g, ')=([redacted])')
+    .replace(/(row contains )\([\s\S]*?(?=\n\s*(?:CONTEXT:|HINT:|at )|$)/g, '$1([redacted])')
     .replace(/(invalid input (?:syntax|value) for [^:\n]+: )"[^\n]*"/g, '$1[redacted]')
     .replace(/\b([a-z][a-z0-9+.-]*:\/\/)[^\s/@]*@/gi, '$1[redacted]@')
     .replace(/(https?:\/\/[^\s?#"')]+)[?#][^\s"')]*/gi, '$1')
     .replace(/\/api\/webhooks\/[^\s"')]+/gi, '/api/webhooks/[redacted]')
     .replace(/[\w.+-]+@[\w-]+\.[\w.-]*[a-z]{2,}/gi, '[email]')
-    .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]*/g, '[token]')
+    .replace(/\beyJ[\w+/=-]{12,}(?:\.[\w-]*)*/g, '[token]')
     .replace(/\b(Bearer|Basic)\s+[\w.~+/=-]{8,}/gi, '$1 [redacted]')
     .replace(/\b(\w*(?:password|passwd|secret|token|authorization|api[_-]?key|cookie))(["']?\s*[:=]\s*["']?)[^\s"',;}]+/gi, '$1$2[redacted]')
     .replace(/\b(?:sk|pk|rk|ghp|gho|github_pat|xox[abp])[-_][\w-]{12,}/g, '[token]')
@@ -235,6 +236,14 @@ function memoryLimit() {
   return limit ?? undefined;
 }
 
+/** Headers given straight to writeHead (an object, pairs or a flat list) cannot be read back later. */
+function contentType(headers) {
+  if (!headers || typeof headers !== 'object') return undefined;
+  const pairs = !Array.isArray(headers) ? Object.entries(headers)
+    : Array.isArray(headers[0]) ? headers : headers.flatMap((name, i) => (i % 2 ? [] : [[name, headers[i + 1]]]));
+  return pairs.find(([name]) => String(name).toLowerCase() === 'content-type')?.[1];
+}
+
 function install(api) {
   // Every HTTP server in this process, whichever framework opened it.
   const emit = http.Server.prototype.emit;
@@ -242,14 +251,14 @@ function install(api) {
     if (event === 'request' && res && !res[KEY]) {
       try {
         res[KEY] = true;
-        const at = now(); let ttfb; let done = false;
+        const at = now(); let ttfb; let done = false; let sent;
         const url = req.url; const method = req.method;
         const probe = !req.headers['x-forwarded-for'] && /^(::1|127\.|::ffff:127\.)/.test(req.socket?.remoteAddress ?? '');
         const writeHead = res.writeHead;
-        res.writeHead = function (...args) { ttfb ??= now() - at; return writeHead.apply(this, args); };
+        res.writeHead = function (...args) { ttfb ??= now() - at; sent ??= contentType(args.at(-1)); return writeHead.apply(this, args); };
         const end = (aborted) => {
           if (done) return; done = true;
-          const type = String(res.getHeader?.('content-type') ?? '');
+          const type = String(sent ?? res.getHeader?.('content-type') ?? '');
           api.recordRequest({ method, url, status: res.statusCode, ms: now() - at, ttfb, aborted, probe, stream: type.startsWith('text/event-stream') });
         };
         res.once('finish', () => end(false));
