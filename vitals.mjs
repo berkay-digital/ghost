@@ -4,6 +4,7 @@
 // answers or crashes, and never logs query strings, bodies, headers, cookies or IP addresses.
 // Settings: VITALS=off, VITALS_SLOW_MS (1000), VITALS_UPSTREAM_SLOW_MS (3000), VITALS_WINDOW_S (300),
 // VITALS_HIDE=/v,/api/live hides the path part after each of these prefixes (for secret links).
+// VITALS_LONG_POLL=/api/poll names paths that wait on purpose: they never count as slow.
 import http from 'node:http';
 import { writeSync, readFileSync } from 'node:fs';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
@@ -16,26 +17,32 @@ const SLOW = num(env.VITALS_SLOW_MS, 1000);
 const UPSTREAM_SLOW = num(env.VITALS_UPSTREAM_SLOW_MS, 3000);
 const WINDOW = num(env.VITALS_WINDOW_S, 300) * 1000;
 const DAY_BYTES = 20 * 1024 * 1024;
-const HIDE = String(env.VITALS_HIDE ?? '').split(',').map((p) => p.trim().replace(/\/+$/, '')).filter((p) => p.startsWith('/'));
+const prefixes = (value) => String(value ?? '').split(',').map((p) => p.trim().replace(/\/+$/, '')).filter((p) => p.startsWith('/'));
+const HIDE = prefixes(env.VITALS_HIDE);
+const LONG_POLL = prefixes(env.VITALS_LONG_POLL);
 const now = () => performance.now();
 const round = (value) => Math.round(value);
 
-/** Remove what could identify a person or open a door. */
+/**
+ * Remove what could identify a person or open a door.
+ * Every pattern must stay linear: error text can come from visitors, and this runs inside the app.
+ */
 export function scrub(value, limit = 1000) {
   return String(value ?? '')
     .slice(0, limit * 2)
     // Values that database libraries add to their messages.
-    .replace(/(^|\n)(\s*)params: [\s\S]*?(?=\n\s+at |$)/g, '$1$2params: [redacted]')
-    .replace(/\)=\((?:[\s\S]{0,2000}?\)(?= (?:already|is not|is still|conflicts))|[^\n]*\)|[^\n]*)/g, ')=([redacted])')
-    .replace(/(row contains )\([\s\S]*?(?=\n\s*(?:CONTEXT:|HINT:|at )|$)/g, '$1([redacted])')
-    .replace(/(invalid input (?:syntax|value) for [^:\n]+: )"[^\n]*"/g, '$1[redacted]')
-    .replace(/\b([a-z][a-z0-9+.-]*:\/\/)[^\s/@]*@/gi, '$1[redacted]@')
-    .replace(/(https?:\/\/[^\s?#"')]+)[?#][^\s"')]*/gi, '$1')
+    .replace(/(^|\n)([ \t]{0,20})params: [\s\S]*?(?=\n[ \t]{1,20}at |$)/g, '$1$2params: [redacted]')
+    .replace(/\)=\((?:[\s\S]{0,600}?\)(?= (?:already|is not|is still|conflicts))|[^\n]*\)|[^\n]*)/g, ')=([redacted])')
+    .replace(/(row contains )\([\s\S]*?(?=\n[ \t]{0,20}(?:CONTEXT:|HINT:|at )|$)/g, '$1([redacted])')
+    .replace(/(invalid input (?:syntax|value) for [^:\n]{1,100}: )"[^\n]*"/g, '$1[redacted]')
+    .replace(/(Unexpected (?:token|non-whitespace|string|number)[^\n]{0,40}?), \.{0,3}"[\s\S]{0,120}?"\.{0,3} is not valid JSON/g, '$1, [redacted] is not valid JSON')
+    .replace(/\b([a-z][a-z0-9+.-]{0,20}:\/\/)[^\s/@]*@/gi, '$1[redacted]@')
+    .replace(/(https?:\/\/[^\s?#"')]*)(?:[?#][^\s"')]*)?/gi, '$1')
     .replace(/\/api\/webhooks\/[^\s"')]+/gi, '/api/webhooks/[redacted]')
-    .replace(/[\w.+-]+@[\w-]+\.[\w.-]*[a-z]{2,}/gi, '[email]')
+    .replace(/(?<![\w.+-])[\w.+-]+@[\w-]+\.[\w.-]*[a-z]{2,}/gi, '[email]')
     .replace(/\beyJ[\w+/=-]{12,}(?:\.[\w-]*)*/g, '[token]')
-    .replace(/\b(Bearer|Basic)\s+[\w.~+/=-]{8,}/gi, '$1 [redacted]')
-    .replace(/\b(\w*(?:password|passwd|secret|token|authorization|api[_-]?key|cookie))(["']?\s*[:=]\s*["']?)[^\s"',;}]+/gi, '$1$2[redacted]')
+    .replace(/\b(Bearer|Basic)\s{1,5}[\w.~+/=-]{8,}/gi, '$1 [redacted]')
+    .replace(/(password|passwd|secret|token|authorization|api[_-]?key|cookie)(["']?\s{0,5}[:=]\s{0,5}["']?)[^\s"',;}]+/gi, '$1$2[redacted]')
     .replace(/\b(?:sk|pk|rk|ghp|gho|github_pat|xox[abp])[-_][\w-]{12,}/g, '[token]')
     .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '[ip]')
     .slice(0, limit);
@@ -116,14 +123,19 @@ function create() {
       const real = error && typeof error === 'object';
       if (real) { if (seen.has(error) || ignored(error)) return; seen.add(error); }
       win.errors++;
-      const name = scrub(real ? error.name || 'Error' : 'Error', 100);
-      const msg = scrub(real ? error.message : error, 1000);
-      const stack = real && typeof error.stack === 'string' ? scrub(error.stack, 4000) : undefined;
-      // The same error is written five times a window, then only counted.
-      const id = `${name}|${msg.replace(/\d+/g, '#').slice(0, 200)}|${stack?.split('\n')[1] ?? ''}`;
-      const count = (repeats.get(id) ?? 0) + 1;
-      if (repeats.size < 500 || repeats.has(id)) repeats.set(id, count);
-      if (!sync && (count > 5 || !allow('error', 60))) return;
+      const rawName = String(real ? error.name || 'Error' : 'Error').slice(0, 200);
+      const rawMsg = String((real ? error.message : error) ?? '').slice(0, 2000);
+      const rawStack = real && typeof error.stack === 'string' ? error.stack.slice(0, 8000) : undefined;
+      // The same error is written five times a window, then only counted. Both limits come before any
+      // clean-up of the text, so a flood of errors costs next to nothing.
+      const id = `${rawName}|${rawMsg.slice(0, 400).replace(/\d+/g, '#').slice(0, 200)}|${rawStack?.match(/\n[ \t]{1,20}at [^\n]{0,300}/)?.[0] ?? ''}`;
+      const entry = repeats.get(id) ?? { n: 0, name: rawName, msg: rawMsg.slice(0, 300) };
+      entry.n++;
+      if (repeats.size < 500 || repeats.has(id)) repeats.set(id, entry);
+      if (!sync && (entry.n > 5 || !allow('error', 60))) return;
+      const name = scrub(rawName, 100);
+      const msg = scrub(rawMsg, 1000);
+      const stack = rawStack === undefined ? undefined : scrub(rawStack, 4000);
       const cause = real && error.cause ? scrub(error.cause?.message ?? error.cause, 500) : undefined;
       const { where, route, method, status, ms, handled = true, ...rest } = context;
       const ctx = Object.fromEntries(Object.entries(rest).slice(0, 10).map(([k, v]) => [scrub(k, 40), scrub(v, 200)]));
@@ -136,6 +148,7 @@ function create() {
   function recordRequest({ method, url, status, ms, ttfb, aborted = false, probe = false, stream = false }) {
     try {
       const path = safePath(url);
+      stream ||= LONG_POLL.some((p) => path === p || path.startsWith(`${p}/`));
       if (status >= 500 && !aborted) {
         win.err++;
         if (allow('request', 60)) write({ k: 'request', method, route: path, status, ms: round(ms) });
@@ -171,7 +184,9 @@ function create() {
   }
 
   function recordSlow(what, name, ms, ctx) {
-    if (allow('slow', 30)) write({ k: 'slow', what, name: scrub(name, 300), ms: round(ms), ctx: ctx && scrub(JSON.stringify(ctx), 300) });
+    try {
+      if (allow('slow', 30)) write({ k: 'slow', what, name: scrub(name, 300), ms: round(ms), ctx: ctx && scrub(JSON.stringify(ctx), 300) });
+    } catch { /* never disturb the app */ }
   }
 
   /** Run a background job: it is timed, and a failure is reported and thrown again. */
@@ -213,7 +228,8 @@ function create() {
       const used = process.cpuUsage(cpu); const elapsed = at - cpuAt;
       cpu = process.cpuUsage(); cpuAt = at;
       const memory = process.memoryUsage();
-      const again = [...repeats].filter(([, n]) => n > 5).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id, n]) => ({ id: id.split('|').slice(0, 2).join(': ').slice(0, 160), n }));
+      const again = [...repeats.values()].filter((e) => e.n > 5).sort((a, b) => b.n - a.n).slice(0, 5)
+        .map((e) => ({ id: `${scrub(e.name, 100)}: ${scrub(e.msg, 300).replace(/\d+/g, '#')}`.slice(0, 160), n: e.n }));
       write({ k: 'stats', win_s: round((at - win.at) / 1000), n: win.n, err: win.err, c4xx: win.c4xx, slow: win.slow, aborted: win.aborted, static: win.stat,
         errors: win.errors, p50: round(percentile(sorted, 0.5)), p95: round(percentile(sorted, 0.95)), p99: round(percentile(sorted, 0.99)), max: round(sorted.at(-1) ?? 0),
         rss_mb: round(memory.rss / 1048576), heap_mb: round(memory.heapUsed / 1048576), mem_limit_mb: memoryLimit(), cpu_pct: Math.round(((used.user + used.system) / 1000 / elapsed) * 1000) / 10,
