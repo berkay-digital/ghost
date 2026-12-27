@@ -180,8 +180,9 @@ export async function startUpload(request: Request, size: number): Promise<{ upl
     dropUpload(u)
   }
   const active = [...uploads.values()].filter((u) => !u.yielded)
+  let slowest: Upload | undefined
   if (active.length >= MAX_UPLOADING) {
-    const slowest = active.filter((u) => Date.now() - u.started > UPLOAD_YIELD_MS).sort((a, b) => timeLeft(b) - timeLeft(a))[0]
+    slowest = active.filter((u) => Date.now() - u.started > UPLOAD_YIELD_MS).sort((a, b) => timeLeft(b) - timeLeft(a))[0]
     if (!slowest) throw new UploadError("Several uploads are in progress. Try again in a minute.", 503, 60)
     slowest.yielded = true
   }
@@ -209,6 +210,7 @@ export async function startUpload(request: Request, size: number): Promise<{ upl
     await mkdir(dir, { recursive: true })
   } catch (e) {
     dropUpload(u)
+    if (slowest) slowest.yielded = false // nobody took its place after all
     throw e
   }
   u.busy = false
@@ -428,7 +430,7 @@ export function subscribe(id: string, addr: string, fn: (e: JobEvent) => void): 
 async function sweep() {
   const now = Date.now()
   for (const u of uploads.values()) {
-    if (!u.busy && (u.yielded || now - u.touched > UPLOAD_IDLE_MS)) dropUpload(u)
+    if (!u.busy && ((u.yielded && u.received < u.size) || now - u.touched > UPLOAD_IDLE_MS)) dropUpload(u)
   }
   for (const [id, job] of jobs) {
     if (job.finished && now - job.created > KEEP_MS) jobs.delete(id)
