@@ -203,12 +203,23 @@ const checks = {
     assert.equal((await analysis(fresh, done)).status, 200)
     assert.equal((await outcome(old, first)).stage, 'done')
     const ends = [outcome(old, running), outcome(old, waiting)]
+    const { upload: halfway } = await (await begin(old, '3.0.0.6', 5000)).json()
+    const arriving = new Promise((resolve, reject) => {
+      const req = request({ host: '127.0.0.1', port: old.port, method: 'PUT', path: `/api/uploads/${halfway}?offset=0`, headers: from('3.0.0.6') }, async (res) => {
+        let text = ''
+        for await (const d of res) text += d
+        resolve(`${res.statusCode} ${text}`)
+      })
+      req.on('error', reject).write(demo(0, 1000)) // the rest never comes
+    })
     await sleep(500)
     const own = await submit(fresh, '3.0.0.5', 2)
     const end = await stop(old)
     assert.equal(end.code, 0)
     assert(end.ms < 9500, `stopped after ${end.ms} ms`)
     for (const e of await Promise.all(ends)) assert.match(e.message, /restarted/)
+    assert.match(await arriving, /^503 .*restarting/)
+    assert(!existsSync(path.join(jobs, halfway)))
     assert.equal((await outcome(fresh, own)).stage, 'done')
     for (const id of [done, first, own]) assert.equal((await analysis(fresh, id)).status, 200)
     for (const id of [running, waiting, uploading]) {

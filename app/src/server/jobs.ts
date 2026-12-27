@@ -78,6 +78,7 @@ interface Upload {
   touched: number
   busy: boolean
   yielded: boolean // its place went to someone else
+  cancel?: () => void // stops the part that is arriving
 }
 const uploads = new Map<string, Upload>()
 const sseByIp = new Map<string, number>()
@@ -208,6 +209,7 @@ export async function startUpload(request: Request, size: number): Promise<{ upl
       throw new UploadError("GHOST is out of room right now. Try again later.", 503, 600)
     }
     await mkdir(dir, { recursive: true })
+    if (stopping) throw new UploadError(RESTARTING, 503, 60)
   } catch (e) {
     dropUpload(u)
     if (slowest) slowest.yielded = false // nobody took its place after all
@@ -230,6 +232,7 @@ function checkPace(u: Upload) {
 /** Append one chunk. Chunks must arrive in order, from the same client, at the expected offset. */
 export async function putChunk(request: Request, id: string, offset: number): Promise<{ received: number }> {
   sameOrigin(request)
+  if (stopping) throw new UploadError(RESTARTING, 503, 60)
   if (!UUID.test(id)) throw new UploadError("This upload has expired. Start again.", 404)
   const u = uploads.get(id)
   if (!u || u.ip !== clientKey(clientIp(request))) throw new UploadError("This upload has expired. Start again.", 404)
@@ -243,6 +246,7 @@ export async function putChunk(request: Request, id: string, offset: number): Pr
     // Read the body with a hard cap so a client cannot send more than it claimed.
     const reader = request.body?.getReader()
     if (!reader) throw new UploadError("No data received.")
+    u.cancel = () => void reader.cancel().catch(() => {})
     const parts: Uint8Array[] = []
     let n = 0
     let late = false
@@ -264,6 +268,7 @@ export async function putChunk(request: Request, id: string, offset: number): Pr
     } finally {
       clearTimeout(deadline)
     }
+    if (stopping) throw new UploadError(RESTARTING, 503, 60)
     if (late) throw new UploadError(TOO_SLOW, 408)
     if (!n) throw new UploadError("No data received.")
     const buf = Buffer.concat(parts, n)
@@ -459,7 +464,10 @@ for (const sig of ["SIGTERM", "SIGINT"] as const) {
       emit(job, { stage: "error", message: "GHOST restarted before it could finish this demo. Upload it again." })
       remove(job.dir)
     }
-    for (const u of [...uploads.values()]) dropUpload(u)
+    for (const u of [...uploads.values()]) {
+      u.cancel?.()
+      dropUpload(u)
+    }
     for (const c of children) c.kill("SIGKILL")
     setTimeout(() => process.exit(0), 9000).unref()
   })
