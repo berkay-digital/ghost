@@ -24,7 +24,7 @@ const config = defineConfig({
   plugins: [
     nitro({
       rollupConfig: { external: [/^@sentry\//] },
-      plugins: ['./src/server/cleanup.ts'],
+      plugins: ['./src/server/cleanup.ts', './src/server/shutdown.ts'],
       // Match files are 5 to 7 MB of JSON; compressed once here, they are sent as about 0.9 MB.
       // Brotli would save another quarter, but takes minutes of build time instead of seconds.
       compressPublicAssets: { gzip: true },
