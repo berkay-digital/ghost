@@ -1,7 +1,7 @@
 // Line art for each map: wall outlines and traffic contours traced from the footstep floor plans
 // (ghost/tactical/contours.py). Coordinates are image pixels, the same space as <map>.png and MapMeta.
 import { useEffect, useState } from "react"
-import type { MapMeta } from "./analysis"
+import { dataUrl, type MapMeta } from "./analysis"
 
 export interface MapLines {
   width: number
@@ -28,8 +28,8 @@ async function getJson<T>(url: string): Promise<T> {
   return (await res.json()) as T
 }
 
-export const loadLines = (map: string) => once(`lines:${map}`, () => getJson<MapLines>(`/maps/${map}.lines.json`))
-export const loadMeta = (map: string) => once(`meta:${map}`, () => getJson<MapMeta>(`/maps/${map}.json`))
+export const loadLines = (map: string) => once(`lines:${map}`, () => getJson<MapLines>(dataUrl(`/maps/${map}.lines.json`)))
+export const loadMeta = (map: string) => once(`meta:${map}`, () => getJson<MapMeta>(dataUrl(`/maps/${map}.json`)))
 
 /** Line art and map metadata for one map, or null while loading (or when it failed). */
 export function useMapArt(map: string | null | undefined) {

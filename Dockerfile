@@ -2,7 +2,10 @@
 # Build from the repo root:
 #   docker build -t ghost .
 # Mount the trained model bundle read-only at runtime:
-#   docker run -p 3000:3000 -v /path/to/runs/tactical:/srv/ghost/runs/tactical:ro ghost
+#   docker run -p 3000:3000 -v /path/to/runs/tactical:/srv/ghost/runs/tactical:ro \
+#     -v ghost-jobs:/srv/ghost/data/jobs ghost
+# The jobs volume keeps uploaded matches when the container is replaced. It must be writable by
+# user 10001 (a new named volume is).
 # Both stages are Debian bookworm, so the Node binary copied across links against the same glibc.
 FROM node:22-bookworm-slim AS web
 WORKDIR /src/app
@@ -33,6 +36,7 @@ ENV NODE_ENV=production \
     GHOST_MODELS=/srv/ghost/runs/tactical \
     GHOST_MAPS=/srv/ghost/data/tactical/maps \
     GHOST_ANALYZER_MEMORY_GB=2.5 \
+    SERVER_SHUTDOWN_TIMEOUT=8 \
     MALLOC_ARENA_MAX=2 \
     PYTHONDONTWRITEBYTECODE=1
 RUN useradd -r -u 10001 ghost && mkdir -p data/jobs && chown ghost data/jobs
