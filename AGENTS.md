@@ -21,5 +21,6 @@ GHOST reads Counter-Strike 2 match demos and predicts what happens next: round w
   - Uploads (`src/server/jobs.ts`) run `python -m ghost.tactical.analyze` with per-IP/global rate limits, bounded threads, memory caps, and SSE progress streaming.
   - Dev server: `pnpm --dir app dev`. Production build: `pnpm --dir app build`.
 - `video/`: HyperFrames project and tooling for the vision experiment showcase video.
-- `Dockerfile`: Multi-stage production container (Node 22 + Python 3.12). Mount `runs/tactical` read-only at `/srv/ghost/runs/tactical`.
+- `Dockerfile`: Multi-stage production container (Node 22 + Python 3.12). Mount `runs/tactical` read-only at `/srv/ghost/runs/tactical` and a volume at `/srv/ghost/data/jobs`.
+  - During an update two containers share the jobs volume. `src/server/storage.ts` holds the rules for whose files are whose; `app/scripts/check-jobs.mjs` tests them against a build.
 - `data/` and `runs/` are git-ignored.

@@ -142,8 +142,11 @@ Open `http://localhost:3000`. The 8 held-out pro matches work immediately withou
 docker build -t ghost .
 docker run --rm -p 3000:3000 \
   -v "$(pwd)/runs/tactical:/srv/ghost/runs/tactical:ro" \
+  -v ghost-jobs:/srv/ghost/data/jobs \
   ghost
 ```
+
+The `ghost-jobs` volume keeps uploaded matches for their 12 hours when the container is replaced.
 
 ## Vision experiment
 

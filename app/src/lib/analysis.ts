@@ -202,6 +202,9 @@ export function mapLabel(m: string): string {
   return n === "dust2" ? "Dust II" : n.charAt(0).toUpperCase() + n.slice(1)
 }
 
+/** Address of a public data file, with the fingerprint of the data this build belongs to. */
+export const dataUrl = (path: string) => `${path}?v=${import.meta.env.DATA_VERSION}`
+
 export async function loadAnalysis(url: string): Promise<Analysis> {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`Could not load the match (${res.status})`)
@@ -209,7 +212,7 @@ export async function loadAnalysis(url: string): Promise<Analysis> {
 }
 
 export async function loadMap(map: string): Promise<{ meta: MapMeta }> {
-  const res = await fetch(`/maps/${encodeURIComponent(map)}.json`)
+  const res = await fetch(dataUrl(`/maps/${encodeURIComponent(map)}.json`))
   if (!res.ok) throw new Error(`Could not load map metadata (${res.status})`)
   const meta: MapMeta = await res.json()
   return { meta }

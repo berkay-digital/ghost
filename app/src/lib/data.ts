@@ -1,6 +1,6 @@
 // Loaders for the static files the app reads, with small in-memory caches.
 import type { Analysis, MapMeta, SampleInfo } from "./analysis"
-import { loadAnalysis, loadMap } from "./analysis"
+import { dataUrl, loadAnalysis, loadMap } from "./analysis"
 import { enrich, UPSET, winnerPreOdds } from "./derive"
 
 export interface ModelCard {
@@ -53,8 +53,8 @@ async function json<T>(url: string): Promise<T | null> {
   }
 }
 
-export const loadCard = () => once("card", () => json<ModelCard>("/models/card.json"))
-export const loadReport = () => once("report", () => json<Report>("/models/report.json"))
+export const loadCard = () => once("card", () => json<ModelCard>(dataUrl("/models/card.json")))
+export const loadReport = () => once("report", () => json<Report>(dataUrl("/models/report.json")))
 export const loadMapData = (map: string) => once(`map:${map}`, () => loadMap(map))
 
 export const MAPS = ["de_ancient", "de_anubis", "de_cache", "de_dust2", "de_inferno", "de_mirage", "de_nuke", "de_overpass"]
@@ -77,27 +77,27 @@ export function sampleInfo(id: string, a: Analysis): SampleInfo {
 
 export const loadIndex = () =>
   once("index", async (): Promise<SampleInfo[]> => {
-    const list = await json<SampleInfo[]>("/samples/index.json")
+    const list = await json<SampleInfo[]>(dataUrl("/samples/index.json"))
     if (list && list.length) return list
     const fallback = await loadSample("mirage").catch(() => null)
     return fallback ? [sampleInfo("mirage", fallback)] : []
   })
 
 const loadSample = (id: string) =>
-  once(`match:${id}`, async () => enrich(await loadAnalysis(`/samples/${encodeURIComponent(id)}.json`)))
+  once(`match:${id}`, async () => enrich(await loadAnalysis(dataUrl(`/samples/${encodeURIComponent(id)}.json`))))
 
 /** A match by id: a sample from /samples, or an uploaded demo from the jobs API. */
 export async function loadMatch(id: string): Promise<{ analysis: Analysis; map: MapData; sample: boolean }> {
   const index = await loadIndex().catch(() => [] as SampleInfo[])
   const sample = index.some((s) => s.id === id)
-  const raw = sample ? await loadAnalysis(`/samples/${encodeURIComponent(id)}.json`) : await loadAnalysis(`/api/jobs/${encodeURIComponent(id)}/analysis`)
+  const raw = sample ? await loadAnalysis(dataUrl(`/samples/${encodeURIComponent(id)}.json`)) : await loadAnalysis(`/api/jobs/${encodeURIComponent(id)}/analysis`)
   const map = await loadMapData(raw.map)
   return { analysis: enrich(raw, map.meta), map, sample }
 }
 
 export async function loadHero(): Promise<{ analysis: Analysis; map: MapData } | null> {
   try {
-    const raw = await once("hero", () => loadAnalysis("/samples/hero.json"))
+    const raw = await once("hero", () => loadAnalysis(dataUrl("/samples/hero.json")))
     const map = await loadMapData(raw.map)
     return { analysis: enrich(raw, map.meta), map }
   } catch {

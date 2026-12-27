@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { analysisPath, clientIp, subscribe } from "@/server/jobs"
+import { clientIp, subscribe } from "@/server/jobs"
 import type { JobEvent } from "@/server/jobs"
+import { analysisInfo } from "@/server/storage"
 
 const MAX_STREAM_MS = 10 * 60_000
 
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/api/jobs/$job/events")({
             }
             if (!r) {
               // Not in memory (for example after a restart): a finished analysis on disk is still good.
-              void analysisPath(params.job).then((done) =>
+              void analysisInfo(params.job).then((done) =>
                 send(done ? { stage: "done", rounds: 0 } : { stage: "error", message: "This analysis has expired. Upload the demo again." }),
               )
               return

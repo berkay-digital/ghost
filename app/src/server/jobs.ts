@@ -2,13 +2,14 @@
 // Server-only module (imported from API routes).
 //
 // Runs one analysis at a time by default, with a short queue, per-IP and global rate limits,
-// upload and analysis timeouts, a free-disk check, bounded CPU threads at low priority, and
-// timed cleanup. Python only runs while a demo is being analyzed.
+// upload and analysis timeouts, a free-disk check and bounded CPU threads at low priority. Python
+// only runs while a demo is being analyzed. What stays on disk, and for how long, is in storage.ts.
 import { type ChildProcess, spawn } from "node:child_process"
 import { randomUUID } from "node:crypto"
-import { appendFile, mkdir, readdir, rm, stat, statfs } from "node:fs/promises"
+import { appendFile, mkdir, rm, stat, statfs } from "node:fs/promises"
 import path from "node:path"
 import { clientIp } from "./ip"
+import { env, HEARTBEAT_MS, JOBS_DIR, keepAlive, KEEP_MS, ROOT, UUID } from "./storage"
 
 export { clientIp }
 
@@ -29,14 +30,7 @@ interface Job {
   finished: boolean
 }
 
-const env = (k: string, d: number) => {
-  const v = Number(process.env[k])
-  return Number.isFinite(v) && v > 0 ? v : d
-}
-
-const ROOT = process.env.GHOST_ROOT ?? path.resolve(process.cwd(), "..")
 const PYTHON = process.env.GHOST_PYTHON ?? path.join(ROOT, ".venv/bin/python")
-const JOBS_DIR = process.env.GHOST_JOBS ?? path.join(ROOT, "data/jobs")
 const MODELS_DIR = process.env.GHOST_MODELS ?? path.join(ROOT, "runs/tactical")
 const MAPS_DIR = process.env.GHOST_MAPS ?? path.join(ROOT, "data/tactical/maps")
 const MAX_BYTES = env("GHOST_MAX_UPLOAD_MB", 600) * 1024 * 1024
@@ -48,10 +42,16 @@ const JOB_TIMEOUT_MS = env("GHOST_JOB_TIMEOUT_S", 240) * 1000
 export const CHUNK_BYTES = 8 * 1024 * 1024
 const PART_MAX_MS = 55_000 // a part that takes longer than this is dropped (minimum ~150 KB/s)
 const UPLOAD_IDLE_MS = 90_000 // an upload with no new part for this long is dropped
-const UPLOAD_MAX_MS = 20 * 60_000
+// Every upload must keep up about 1 Mbit/s on average once it has had time to start. That is slower than
+// the limit for one part, so a slow but steady connection always finishes, whatever the file size.
+const MIN_BYTES_PER_MS = 128
+const UPLOAD_GRACE_MS = env("GHOST_UPLOAD_GRACE_S", 120) * 1000
+// After this long an upload gives up its place, but only when all places are taken and someone else waits.
+const UPLOAD_YIELD_MS = env("GHOST_UPLOAD_YIELD_S", 1200) * 1000
+const TOO_SLOW = "Your network is too slow to upload a demo. Try again on a faster one."
+const RESTARTING = "GHOST is restarting. Try again in a minute."
 const MIN_FREE_BYTES = env("GHOST_MIN_FREE_GB", 3) * 1024 ** 3
 const THREADS = String(env("GHOST_THREADS", 2))
-const KEEP_MS = env("GHOST_KEEP_HOURS", 12) * 3600 * 1000
 // Rate limits per client (IPv6 grouped by /64): upload attempts per hour, demos per hour and per day,
 // plus analyses for everyone per hour (only successful ones count, so junk cannot drain it).
 const STARTS_PER_HOUR = env("GHOST_STARTS_PER_HOUR", 10)
@@ -67,6 +67,7 @@ const jobs = new Map<string, Job>()
 const queue: Job[] = []
 const children = new Set<ChildProcess>()
 let running = 0
+let stopping = false // the server is shutting down: take nothing new
 interface Upload {
   id: string
   ip: string
@@ -76,6 +77,7 @@ interface Upload {
   started: number
   touched: number
   busy: boolean
+  yielded: boolean // its place went to someone else
 }
 const uploads = new Map<string, Upload>()
 const sseByIp = new Map<string, number>()
@@ -164,6 +166,7 @@ function sameOrigin(request: Request) {
 /** Begin a chunked upload of `size` bytes. Limits are checked here, before any data arrives. */
 export async function startUpload(request: Request, size: number): Promise<{ upload: string; chunk: number }> {
   sameOrigin(request)
+  if (stopping) throw new UploadError(RESTARTING, 503, 60)
   const ip = clientKey(clientIp(request))
   const mb = Math.round(MAX_BYTES / 1024 ** 2)
   if (!Number.isInteger(size) || size < 1024) throw new UploadError("That file is too small to be a demo.")
@@ -176,13 +179,17 @@ export async function startUpload(request: Request, size: number): Promise<{ upl
     if (u.busy) throw new UploadError("Your previous upload is still going.", 429, 30)
     dropUpload(u)
   }
-  const active = [...uploads.values()]
-  if (active.length >= MAX_UPLOADING) throw new UploadError("Several uploads are in progress. Try again in a minute.", 503, 60)
+  const active = [...uploads.values()].filter((u) => !u.yielded)
+  if (active.length >= MAX_UPLOADING) {
+    const slowest = active.filter((u) => Date.now() - u.started > UPLOAD_YIELD_MS).sort((a, b) => timeLeft(b) - timeLeft(a))[0]
+    if (!slowest) throw new UploadError("Several uploads are in progress. Try again in a minute.", 503, 60)
+    slowest.yielded = true
+  }
   // Reserve the slot and count the attempt now, before any await, so parallel requests cannot slip past.
   const id = randomUUID()
   const dir = path.join(JOBS_DIR, id)
   const now = Date.now()
-  const u: Upload = { id, ip, dir, size, received: 0, started: now, touched: now, busy: true }
+  const u: Upload = { id, ip, dir, size, received: 0, started: now, touched: now, busy: true, yielded: false }
   uploads.set(id, u)
   if (starts.size > 10_000) {
     const cutoff = now - 3600_000
@@ -208,6 +215,16 @@ export async function startUpload(request: Request, size: number): Promise<{ upl
   return { upload: id, chunk: CHUNK_BYTES }
 }
 
+/** Rough time an upload still needs at its average speed so far. */
+const timeLeft = (u: Upload) => ((u.size - u.received) * (Date.now() - u.started)) / Math.max(1, u.received)
+
+/** Stop an upload that fell behind the minimum speed, or whose place went to someone else. */
+function checkPace(u: Upload) {
+  if (u.received >= u.size) return
+  if (u.yielded) throw new UploadError("Your upload took very long and others are waiting. Try again later or on a faster network.", 503, 600)
+  if (Date.now() - u.started > UPLOAD_GRACE_MS + u.received / MIN_BYTES_PER_MS) throw new UploadError(TOO_SLOW, 408)
+}
+
 /** Append one chunk. Chunks must arrive in order, from the same client, at the expected offset. */
 export async function putChunk(request: Request, id: string, offset: number): Promise<{ received: number }> {
   sameOrigin(request)
@@ -218,6 +235,7 @@ export async function putChunk(request: Request, id: string, offset: number): Pr
   if (offset !== u.received) throw new UploadError("Parts arrived out of order. Start again.", 409)
   u.busy = true
   try {
+    checkPace(u)
     const declared = Number(request.headers.get("content-length"))
     if (Number.isFinite(declared) && declared > CHUNK_BYTES) throw new UploadError("That part is too big.", 413)
     // Read the body with a hard cap so a client cannot send more than it claimed.
@@ -244,7 +262,7 @@ export async function putChunk(request: Request, id: string, offset: number): Pr
     } finally {
       clearTimeout(deadline)
     }
-    if (late) throw new UploadError("The connection is too slow to upload a demo. Try again on a faster one.", 408)
+    if (late) throw new UploadError(TOO_SLOW, 408)
     if (!n) throw new UploadError("No data received.")
     const buf = Buffer.concat(parts, n)
     // Refuse anything that is not a CS2 demo before the rest of it is sent.
@@ -268,6 +286,7 @@ export async function putChunk(request: Request, id: string, offset: number): Pr
 /** All parts are in: check the file and queue it for analysis. */
 export async function finishUpload(request: Request, id: string): Promise<string> {
   sameOrigin(request)
+  if (stopping) throw new UploadError(RESTARTING, 503, 60)
   if (!UUID.test(id)) throw new UploadError("This upload has expired. Start again.", 404)
   const u = uploads.get(id)
   const ip = clientKey(clientIp(request))
@@ -281,10 +300,12 @@ export async function finishUpload(request: Request, id: string): Promise<string
     remove(u.dir)
     throw new UploadError("The upload did not finish. Try again.")
   }
-  if (queue.length >= MAX_QUEUE) {
+  if (stopping) {
     remove(u.dir)
-    throw new UploadError("A few demos are ahead of yours. Try again in a few minutes.", 503, 120)
+    throw new UploadError(RESTARTING, 503, 60)
   }
+  // The queue was checked before the upload started. Refusing now would throw a whole upload away, and
+  // it can only be longer by the few uploads that were already on their way.
   const now = Date.now()
   hits.set(ip, [...(hits.get(ip) ?? []), now])
   const job: Job = { id, dir: u.dir, events: [], listeners: new Set(), created: now, finished: false }
@@ -296,7 +317,7 @@ export async function finishUpload(request: Request, id: string): Promise<string
 }
 
 function pump() {
-  while (running < MAX_RUNNING && queue.length) {
+  while (!stopping && running < MAX_RUNNING && queue.length) {
     const job = queue.shift()!
     running++
     run(job).finally(() => {
@@ -362,7 +383,6 @@ function run(job: Job): Promise<void> {
     const finish = (code: number | null) => {
       children.delete(child)
       clearTimeout(timer)
-      remove(path.join(job.dir, "match.dem"))
       if (!job.finished) {
         if (code !== 0) {
           console.error(`[ghost] job ${job.id} failed (${code}):\n${errTail}`)
@@ -370,6 +390,7 @@ function run(job: Job): Promise<void> {
         }
         emit(job, code === 0 ? { stage: "done", rounds: 0 } : { stage: "error", message: "Something went wrong while reading this demo." })
       }
+      remove(job.events.at(-1)?.stage === "done" ? path.join(job.dir, "match.dem") : job.dir)
       resolve()
     }
     child.on("error", (e) => {
@@ -403,28 +424,11 @@ export function subscribe(id: string, addr: string, fn: (e: JobEvent) => void): 
   }
 }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
-
-export async function analysisInfo(id: string): Promise<{ path: string; size: number } | null> {
-  if (!UUID.test(id)) return null
-  const p = path.join(JOBS_DIR, id, "analysis.json")
-  try {
-    const s = await stat(p)
-    return Date.now() - s.mtimeMs < KEEP_MS ? { path: p, size: s.size } : null
-  } catch {
-    return null
-  }
-}
-
-export async function analysisPath(id: string): Promise<string | null> {
-  return (await analysisInfo(id))?.path ?? null
-}
-
-// Delete old jobs and their files, including any left on disk from before a restart.
+// Forget old jobs and uploads, and keep the folders of current ones marked as in use.
 async function sweep() {
   const now = Date.now()
   for (const u of uploads.values()) {
-    if (!u.busy && (now - u.touched > UPLOAD_IDLE_MS || now - u.started > UPLOAD_MAX_MS)) dropUpload(u)
+    if (!u.busy && (u.yielded || now - u.touched > UPLOAD_IDLE_MS)) dropUpload(u)
   }
   for (const [id, job] of jobs) {
     if (job.finished && now - job.created > KEEP_MS) jobs.delete(id)
@@ -436,35 +440,25 @@ async function sweep() {
       else m.delete(k)
     }
   }
-  const names = await readdir(JOBS_DIR).catch(() => [] as string[])
-  for (const name of names) {
-    if (!UUID.test(name) || uploads.has(name) || (jobs.get(name) && !jobs.get(name)!.finished)) continue
-    const dir = path.join(JOBS_DIR, name)
-    const s = await stat(dir).catch(() => null)
-    if (s && now - s.mtimeMs > KEEP_MS) await rm(dir, { recursive: true, force: true }).catch(() => {})
-  }
+  const current = [...uploads.values(), ...[...jobs.values()].filter((job) => !job.finished)]
+  await Promise.all(current.map((x) => keepAlive(x.dir)))
 }
+setInterval(() => sweep().catch((e) => console.error("[ghost] sweep failed", e)), HEARTBEAT_MS).unref()
 
-// After a restart nothing in memory refers to the files on disk: remove every raw demo and every
-// folder without a finished analysis. Finished analyses stay until they expire.
-async function startupCleanup() {
-  await mkdir(JOBS_DIR, { recursive: true })
-  for (const name of await readdir(JOBS_DIR).catch(() => [] as string[])) {
-    if (!UUID.test(name)) continue
-    const dir = path.join(JOBS_DIR, name)
-    const done = await stat(path.join(dir, "analysis.json")).then(() => true, () => false)
-    if (done) await rm(path.join(dir, "match.dem"), { force: true }).catch(() => {})
-    else await rm(dir, { recursive: true, force: true }).catch(() => {})
-  }
-}
-startupCleanup()
-  .then(sweep)
-  .catch((e) => console.error("[ghost] cleanup failed", e))
-setInterval(() => sweep().catch((e) => console.error("[ghost] sweep failed", e)), 30_000).unref()
-
+// The web server stops taking connections on the same signal and gives open downloads a few seconds
+// (SERVER_SHUTDOWN_TIMEOUT); the process ends once they are done. Unfinished work ends here: people
+// waiting for it are told right away, and its files are deleted.
 for (const sig of ["SIGTERM", "SIGINT"] as const) {
   process.once(sig, () => {
+    stopping = true
+    queue.length = 0
+    for (const job of jobs.values()) {
+      if (job.finished) continue
+      emit(job, { stage: "error", message: "GHOST restarted before it could finish this demo. Upload it again." })
+      remove(job.dir)
+    }
+    for (const u of [...uploads.values()]) dropUpload(u)
     for (const c of children) c.kill("SIGKILL")
-    process.exit(0)
+    setTimeout(() => process.exit(0), 9000).unref()
   })
 }
