@@ -8,7 +8,7 @@ import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 
-// The page asks for its data files with this fingerprint, so a new version of the site never reads a
+// The page asks for its data files with this fingerprint, so a new version of the site does not read a
 // copy that a browser or CDN kept from the version before.
 const hash = createHash('sha256')
 for (const dir of ['samples', 'maps', 'models'].map((name) => `${import.meta.dirname}/public/${name}`)) {

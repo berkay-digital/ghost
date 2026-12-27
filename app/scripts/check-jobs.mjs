@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
-import { request } from 'node:http'
+import { Agent, request } from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -259,6 +259,22 @@ const checks = {
     })
     assert.equal(got, full)
     assert.equal((await ending).code, 0)
+  },
+
+  async 'after a shutdown begins, kept-open connections take no new requests'() {
+    const s = await start(folder())
+    const agent = new Agent({ keepAlive: true, maxSockets: 1 })
+    const get = () => new Promise((resolve, reject) => {
+      const req = request({ host: '127.0.0.1', port: s.port, path: '/robots.txt', agent }, (res) => res.resume().on('end', () => resolve(res.statusCode)))
+      req.on('error', reject).end()
+    })
+    assert.equal(await get(), 200)
+    const ending = stop(s)
+    await sleep(300)
+    await assert.rejects(get(), 'the old server must not answer any more')
+    const end = await ending
+    assert.equal(end.code, 0)
+    assert(end.ms < 4000, `stopped after ${end.ms} ms`)
   },
 }
 
