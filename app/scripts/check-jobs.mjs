@@ -47,7 +47,11 @@ async function start(jobs, extra = {}) {
   const s = { child, url: `http://127.0.0.1:${port}`, port, ended: new Promise((r) => child.once('exit', (code, signal) => r({ code, signal }))) }
   servers.add(s)
   for (let i = 0; ; i++) {
-    if (await fetch(`${s.url}/robots.txt`).then((r) => r.ok, () => false)) return s
+    if (await fetch(`${s.url}/robots.txt`).then((r) => r.ok, () => false)) {
+      // To compare with builds from before storage.ts, which only woke up with the first page.
+      if (process.env.VISIT_FIRST) await fetch(s.url).then(() => sleep(500))
+      return s
+    }
     assert(i < 300, 'server did not start')
     await sleep(100)
   }
