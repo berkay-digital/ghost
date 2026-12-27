@@ -13,8 +13,7 @@ RUN corepack enable
 COPY app/package.json app/pnpm-lock.yaml app/pnpm-workspace.yaml app/.npmrc ./
 RUN pnpm install --frozen-lockfile
 COPY app/ ./
-# One file at a time: compressing the match files would otherwise take every core of the build host.
-RUN UV_THREADPOOL_SIZE=1 pnpm build
+RUN pnpm build
 
 FROM python:3.12-slim-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*

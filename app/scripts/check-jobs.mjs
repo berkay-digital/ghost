@@ -133,7 +133,7 @@ const checks = {
     })
     for (const p of ['/samples/mirage.json', '/maps/de_mirage.json', '/models/report.json']) {
       const r = await head(`${p}?v=x`, 'gzip, br')
-      assert.equal(r.h['content-encoding'], 'br', p)
+      assert.equal(r.h['content-encoding'], 'gzip', p)
       assert.match(r.h['cache-control'], /public.*s-maxage=3600/, p)
       assert.match(r.h.vary, /accept-encoding/i, p)
     }

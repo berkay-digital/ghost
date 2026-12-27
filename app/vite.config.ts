@@ -26,7 +26,8 @@ const config = defineConfig({
       rollupConfig: { external: [/^@sentry\//] },
       plugins: ['./src/server/cleanup.ts'],
       // Match files are 5 to 7 MB of JSON; compressed once here, they are sent as about 0.9 MB.
-      compressPublicAssets: { gzip: true, brotli: true },
+      // Brotli would save another quarter, but takes minutes of build time instead of seconds.
+      compressPublicAssets: { gzip: true },
       // Public files only. /api/jobs/* holds uploaded matches and must never be cached.
       routeRules: { '/samples/**': cacheData, '/maps/**': cacheData, '/models/**': cacheData },
     }),
