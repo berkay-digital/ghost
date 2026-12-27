@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { Agent, request } from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -217,6 +217,16 @@ const checks = {
     for (const id of [done, first, running, own]) assert.equal(runs(id), 1)
     assert.equal(runs(waiting), 0)
     await stop(fresh)
+  },
+
+  async 'a nearly full disk refuses uploads before they start'() {
+    const jobs = folder()
+    const s = await start(jobs, { GHOST_MIN_FREE_GB: '1000000' })
+    const r = await begin(s, '6.0.0.1')
+    assert.equal(r.status, 503)
+    assert.match(await r.text(), /out of room/)
+    assert.deepEqual(readdirSync(jobs), [])
+    await stop(s)
   },
 
   async 'a server that dies at once leaves nothing for ever'() {
