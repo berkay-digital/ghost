@@ -127,7 +127,7 @@ const checks = {
       })
       req.on('error', reject).end()
     })
-    for (const p of ['/samples/mirage.json', '/maps/de_mirage.json', '/models/card.json']) {
+    for (const p of ['/samples/mirage.json', '/maps/de_mirage.json', '/models/report.json']) {
       const r = await head(`${p}?v=x`, 'gzip, br')
       assert.equal(r.h['content-encoding'], 'br', p)
       assert.match(r.h['cache-control'], /public.*s-maxage=3600/, p)
@@ -236,13 +236,15 @@ const checks = {
     const full = readFileSync(path.join(path.dirname(SERVER), '../public/samples/mirage.json')).length
     let got = 0
     let ending
+    let slowUntil
     await new Promise((resolve, reject) => {
       const req = request({ host: '127.0.0.1', port: s.port, path: '/samples/mirage.json' }, async (res) => {
         try {
           for await (const d of res) {
             got += d.length
             ending ??= stop(s)
-            await sleep(40)
+            slowUntil ??= Date.now() + 4000
+            if (Date.now() < slowUntil) await sleep(40)
           }
           resolve()
         } catch (e) {
