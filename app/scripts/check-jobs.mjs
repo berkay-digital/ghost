@@ -48,7 +48,7 @@ async function start(jobs, extra = {}) {
   servers.add(s)
   for (let i = 0; ; i++) {
     if (await fetch(`${s.url}/robots.txt`).then((r) => r.ok, () => false)) return s
-    assert(i < 100, 'server did not start')
+    assert(i < 300, 'server did not start')
     await sleep(100)
   }
 }
@@ -258,7 +258,8 @@ const checks = {
 
 let failed = 0
 try {
-  for (const [name, check] of Object.entries(checks)) {
+  // They mostly wait, and each has its own folder and servers, so they run side by side.
+  await Promise.all(Object.entries(checks).map(async ([name, check]) => {
     try {
       await check()
       console.log(`ok    ${name}`)
@@ -266,9 +267,8 @@ try {
       failed++
       console.log(`FAIL  ${name}\n      ${e.message.split('\n').join('\n      ')}`)
     }
-    for (const s of servers) s.child.kill('SIGKILL')
-    servers.clear()
-  }
+  }))
+  for (const s of servers) s.child.kill('SIGKILL')
 } finally {
   rmSync(tmp, { recursive: true, force: true })
 }
