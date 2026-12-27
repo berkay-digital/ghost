@@ -149,7 +149,8 @@ const checks = {
   async 'every upload that was let in is read, also when the queue filled up meanwhile'() {
     const s = await start(folder())
     const queued = []
-    for (let i = 1; i <= 4; i++) queued.push(await submit(s, `1.0.0.${i}`, 0.3))
+    // The first one takes a while, so the others are still waiting when the new upload asks.
+    for (let i = 1; i <= 4; i++) queued.push(await submit(s, `1.0.0.${i}`, i === 1 ? 5 : 0.3))
     const late = []
     for (let i = 5; i <= 7; i++) late.push([`1.0.0.${i}`, await upload(s, `1.0.0.${i}`, 0.3)])
     for (const [ip, id] of late) {
