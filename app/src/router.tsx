@@ -1,7 +1,9 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
+import { bearTranslation } from '#/lib/translated'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
+  if (typeof window !== 'undefined') bearTranslation()
   const router = createTanStackRouter({
     routeTree,
     scrollRestoration: true,
